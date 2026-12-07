@@ -1,0 +1,25 @@
+{
+    "features": {
+        "job": {
+            "fields": {
+                "professionalExperience": {
+                    "positionName": "Nom du poste",
+                    "jobPeriod": "Période d'emploi"
+                }
+            }
+        },
+        "company": {
+            "fields": {
+                "name": "Nom de l'entreprise"
+            }
+        },
+        "address": {
+            "fields": {
+                "street": "Rue",
+                "city": "Ville",
+                "zipCode": "Code postal",
+                "country": "Pays"
+            }
+        }
+    }
+}

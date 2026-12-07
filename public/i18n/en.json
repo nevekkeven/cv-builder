@@ -1,0 +1,25 @@
+{
+    "features": {
+        "job": {
+            "fields": {
+                "professionalExperience": {
+                    "positionName": "Position name",
+                    "jobPeriod": "Job period"
+                }
+            }
+        },
+        "company": {
+            "fields": {
+                "name": "Company name"
+            }
+        },
+        "address": {
+            "fields": {
+                "street": "Street",
+                "city": "City",
+                "zipCode": "Zip code",
+                "country": "Country"
+            }
+        }
+    }
+}
