@@ -1,0 +1,22 @@
+<app-text-input
+  [label]="'features.cv.fields.name' | transloco"
+  [formField]="cvForm.name"
+></app-text-input>
+
+<fieldset>
+  <legend>{{ 'features.cv.fields.jobs' | transloco }}</legend>
+  @if (jobs().length === 0) {
+    <p>{{ 'features.cv.fields.noJobs' | transloco }}</p>
+  } @else {
+    @for (job of jobs(); track job.id) {
+      <label>
+        <input
+          type="checkbox"
+          [checked]="isJobSelected(job.id)"
+          (change)="toggleJob(job.id, $event)"
+        />
+        {{ job.positionName }}
+      </label>
+    }
+  }
+</fieldset>

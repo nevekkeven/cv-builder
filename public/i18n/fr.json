@@ -14,7 +14,8 @@
             "links": {
                 "home": "Accueil",
                 "company": "Entreprise",
-                "job": "Emplois"
+                "job": "Emplois",
+                "cv": "CV"
             }
         }
     },
@@ -43,6 +44,15 @@
             "fields": {
                 "name": "Nom de l'entreprise",
                 "address": "Address"
+            }
+        },
+        "cv": {
+            "title": "Mes CV",
+            "fields": {
+                "name": "Nom du CV",
+                "jobs": "Expériences professionnelles",
+                "noJobs": "Aucun emploi disponible.",
+                "noSelectedJobs": "Aucun emploi sélectionné."
             }
         },
         "address": {

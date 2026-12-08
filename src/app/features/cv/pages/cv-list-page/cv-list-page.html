@@ -1,0 +1,60 @@
+<h1>{{ 'features.cv.title' | transloco }}</h1>
+
+<button
+  type="button"
+  [disabled]="editingCv() !== null"
+  (click)="startCreating()"
+>
+  {{ 'global.actions.add' | transloco }}
+</button>
+
+@if (creatingCv()) {
+  @if (editingCv(); as cv) {
+    <section>
+      <app-cv-edit
+        [value]="cv"
+        [jobs]="jobs()"
+        (valueChange)="editingCv.set($event)"
+      ></app-cv-edit>
+      <button type="button" [disabled]="!canSave(cv)" (click)="saveCv(cv)">
+        {{ 'global.actions.save' | transloco }}
+      </button>
+      <button type="button" (click)="cancelEditing()">
+        {{ 'global.actions.cancel' | transloco }}
+      </button>
+    </section>
+  }
+}
+
+@for (cv of cvs(); track cv.id) {
+  <section>
+    @if (editingCv()?.id === cv.id) {
+      @if (editingCv(); as draft) {
+        <app-cv-edit
+          [value]="draft"
+          [jobs]="jobs()"
+          (valueChange)="editingCv.set($event)"
+        ></app-cv-edit>
+        <button type="button" [disabled]="!canSave(draft)" (click)="saveCv(draft)">
+          {{ 'global.actions.save' | transloco }}
+        </button>
+        <button type="button" (click)="cancelEditing()">
+          {{ 'global.actions.cancel' | transloco }}
+        </button>
+      }
+    } @else {
+      <app-cv-display
+        [cv]="cv"
+        [jobs]="jobsFor(cv)"
+        [companies]="companies()"
+      ></app-cv-display>
+      <button
+        type="button"
+        [disabled]="editingCv() !== null"
+        (click)="startEditing(cv)"
+      >
+        {{ 'global.actions.edit' | transloco }}
+      </button>
+    }
+  </section>
+}

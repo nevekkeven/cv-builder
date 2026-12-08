@@ -14,5 +14,9 @@ export const routes: Routes = [
     {
         path: 'job',
         loadComponent: () => import('./features/job/pages/job-list-page/job-list-page').then(m => m.JobListPage)
+    },
+    {
+        path: 'cv',
+        loadComponent: () => import('./features/cv/pages/cv-list-page/cv-list-page').then(m => m.CvListPage)
     }
 ];

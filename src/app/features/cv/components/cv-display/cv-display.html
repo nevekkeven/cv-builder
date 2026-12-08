@@ -1,0 +1,10 @@
+<article>
+  <h2>{{ cv().name }}</h2>
+  @if (jobs().length === 0) {
+    <p>{{ 'features.cv.fields.noSelectedJobs' | transloco }}</p>
+  } @else {
+    @for (job of jobs(); track job.id) {
+      <app-job-display [job]="job" [company]="companyFor(job)"></app-job-display>
+    }
+  }
+</article>
