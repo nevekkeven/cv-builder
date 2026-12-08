@@ -1,4 +1,13 @@
 {
+    "core": {
+        "nav-bar": {
+            "languages": "Langages",
+            "links": {
+                "home": "Accueil",
+                "company": "Entreprise"
+            }
+        }
+    },
     "features": {
         "job": {
             "fields": {
@@ -10,7 +19,8 @@
         },
         "company": {
             "fields": {
-                "name": "Nom de l'entreprise"
+                "name": "Nom de l'entreprise",
+                "address": "Address"
             }
         },
         "address": {

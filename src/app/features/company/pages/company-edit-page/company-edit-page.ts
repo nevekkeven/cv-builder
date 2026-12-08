@@ -1,7 +1,7 @@
 import { Component, signal } from '@angular/core';
 import { CompanyEdit } from '../../components/company-edit/company-edit';
 import { Company } from '../../types';
-import { form, FormField } from '@angular/forms/signals';
+import { form, FormField, readonly } from '@angular/forms/signals';
 
 @Component({
   imports: [FormField, CompanyEdit],
@@ -11,6 +11,7 @@ import { form, FormField } from '@angular/forms/signals';
 })
 export class CompanyEditPage {
   companyModel = signal<Company>({
+    id: '',
     name: '',
     address: {
       street: '',
@@ -19,5 +20,7 @@ export class CompanyEditPage {
       country: ''
     }
   });
-  companyForm = form(this.companyModel);
+  companyForm = form(this.companyModel, (path) => {
+    readonly(path.id);
+  });
 }
