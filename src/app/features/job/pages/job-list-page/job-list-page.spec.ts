@@ -67,6 +67,7 @@ describe('JobListPage', () => {
         end: { month: '12', year: 2024 },
       },
       companyId: company.id,
+      tasks: ['Build features'],
     };
 
     component.saveJob(newJob);
@@ -78,6 +79,7 @@ describe('JobListPage', () => {
         end: { month: '12', year: 2024 },
       },
       companyId: company.id,
+      tasks: ['Build features'],
     }]);
     expect(component.jobs()).toEqual([{ ...newJob, id: 'job-new' }]);
     expect(component.editingJob()).toBeNull();
@@ -93,6 +95,7 @@ describe('JobListPage', () => {
         end: { month: '12', year: 2024 },
       },
       companyId: company.id,
+      tasks: [],
     };
     storedJobs.push(existingJob);
     component.jobs.set([existingJob]);

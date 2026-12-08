@@ -8,7 +8,9 @@ export class JobRepository {
   getAll(): Job[] {
     const data = localStorage.getItem(this.storageKey);
 
-    return data ? JSON.parse(data) as Job[] : [];
+    return data
+      ? (JSON.parse(data) as Job[]).map((job) => ({ ...job, tasks: job.tasks ?? [] }))
+      : [];
   }
 
   create(job: Omit<Job, 'id'>): Job {

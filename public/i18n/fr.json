@@ -4,7 +4,8 @@
             "add": "Ajouter",
             "edit": "Modifier",
             "save": "Enregistrer",
-            "cancel": "Annuler"
+            "cancel": "Annuler",
+            "remove": "Supprimer"
         }
     },
     "core": {
@@ -23,6 +24,8 @@
                 "company": "Entreprise",
                 "selectCompany": "Sélectionner une entreprise",
                 "companyUnavailable": "Entreprise introuvable",
+                "tasks": "Tâches",
+                "task": "Tâche",
                 "professionalExperience": {
                     "positionName": "Nom du poste",
                     "jobPeriod": "Période d'emploi",

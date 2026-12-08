@@ -22,6 +22,7 @@ export class JobEdit implements FormValueControl<Job> {
       end: { year: null, month: '' },
     },
     companyId: '',
+    tasks: [],
   });
 
   jobForm = form(this.value, (path) => {
@@ -32,4 +33,18 @@ export class JobEdit implements FormValueControl<Job> {
     required(path.jobPeriod.end.year);
     required(path.jobPeriod.end.month);
   });
+
+  addTask(): void {
+    this.value.update((job) => ({
+      ...job,
+      tasks: [...job.tasks, ''],
+    }));
+  }
+
+  removeTask(index: number): void {
+    this.value.update((job) => ({
+      ...job,
+      tasks: job.tasks.filter((_, taskIndex) => taskIndex !== index),
+    }));
+  }
 }

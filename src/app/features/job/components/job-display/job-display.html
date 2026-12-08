@@ -10,4 +10,14 @@
   } @else {
     <p>{{ 'features.job.fields.companyUnavailable' | transloco }}</p>
   }
+  @if (job().tasks.length > 0) {
+    <section>
+      <h3>{{ 'features.job.fields.tasks' | transloco }}</h3>
+      <ul>
+        @for (task of job().tasks; track $index) {
+          <li>{{ task }}</li>
+        }
+      </ul>
+    </section>
+  }
 </article>

@@ -45,6 +45,7 @@ describe('JobList', () => {
           end: { month: '12', year: 2024 },
         },
         companyId: 'company-1',
+        tasks: ['Develop features', 'Review code'],
       },
       {
         id: 'job-2',
@@ -54,6 +55,7 @@ describe('JobList', () => {
           end: { month: '12', year: 2022 },
         },
         companyId: 'company-2',
+        tasks: [],
       },
     ]);
     fixture.componentRef.setInput('companies', companies);
@@ -65,6 +67,8 @@ describe('JobList', () => {
     expect(fixture.nativeElement.querySelectorAll('app-company-display').length).toBe(2);
     expect(fixture.nativeElement.textContent).toContain('Acme');
     expect(fixture.nativeElement.textContent).toContain('Globex');
+    expect(fixture.nativeElement.textContent).toContain('Develop features');
+    expect(fixture.nativeElement.textContent).toContain('Review code');
 
     fixture.componentRef.setInput('editingJob', component.jobs()[0]);
     fixture.detectChanges();

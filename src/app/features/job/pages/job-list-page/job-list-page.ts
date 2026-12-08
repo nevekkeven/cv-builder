@@ -36,6 +36,7 @@ export class JobListPage {
         end: { year: null, month: '' },
       },
       companyId: '',
+      tasks: [],
     });
   }
 
@@ -53,6 +54,7 @@ export class JobListPage {
         positionName: job.positionName,
         jobPeriod: job.jobPeriod,
         companyId: job.companyId,
+        tasks: job.tasks,
       });
     } else {
       this.jobRepository.update(job.id, job);

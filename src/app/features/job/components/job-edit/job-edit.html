@@ -18,3 +18,20 @@
     <option [value]="company.id">{{ company.name }}</option>
   }
 </select>
+<fieldset>
+  <legend>{{ 'features.job.fields.tasks' | transloco }}</legend>
+  @for (task of jobForm.tasks; track $index; let index = $index) {
+    <div>
+      <app-text-input
+        [label]="'features.job.fields.task' | transloco"
+        [formField]="jobForm.tasks[index]"
+      ></app-text-input>
+      <button type="button" (click)="removeTask(index)">
+        {{ 'global.actions.remove' | transloco }}
+      </button>
+    </div>
+  }
+  <button type="button" (click)="addTask()">
+    {{ 'global.actions.add' | transloco }}
+  </button>
+</fieldset>

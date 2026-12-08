@@ -18,6 +18,7 @@ describe('JobRepository', () => {
         end: { month: '12', year: 2024 },
       },
       companyId: 'company-1',
+      tasks: ['Build features'],
     });
 
     expect(created.id).toBeTruthy();
@@ -37,6 +38,21 @@ describe('JobRepository', () => {
         end: { month: '12', year: 2024 },
       },
       companyId: 'company-1',
+      tasks: [],
     })).toThrowError('Job with id "missing" not found.');
+  });
+
+  it('defaults tasks for jobs already stored without them', () => {
+    localStorage.setItem('jobs', JSON.stringify([{
+      id: 'job-1',
+      positionName: 'Developer',
+      jobPeriod: {
+        start: { month: '01', year: 2022 },
+        end: { month: '12', year: 2024 },
+      },
+      companyId: 'company-1',
+    }]));
+
+    expect(repository.getAll()[0].tasks).toEqual([]);
   });
 });
