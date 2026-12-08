@@ -1,0 +1,59 @@
+<button
+  type="button"
+  [disabled]="editingItem() !== null"
+  (click)="createRequested.emit()"
+>
+  {{ 'global.actions.add' | transloco }}
+</button>
+
+@if (creatingItem()) {
+  @if (editingItem(); as draft) {
+    <section>
+      <app-certificate-and-permit-edit
+        [value]="draft"
+        (valueChange)="draftChange.emit($event)"
+      ></app-certificate-and-permit-edit>
+      <button type="button" [disabled]="!canSave(draft)" (click)="saveRequested.emit(draft)">
+        {{ 'global.actions.save' | transloco }}
+      </button>
+      <button type="button" (click)="cancelRequested.emit()">
+        {{ 'global.actions.cancel' | transloco }}
+      </button>
+    </section>
+  }
+}
+
+@for (item of items(); track item.id) {
+  <section>
+    @if (editingItem()?.id === item.id) {
+      @if (editingItem(); as draft) {
+        <app-certificate-and-permit-edit
+          [value]="draft"
+          (valueChange)="draftChange.emit($event)"
+        ></app-certificate-and-permit-edit>
+        <button type="button" [disabled]="!canSave(draft)" (click)="saveRequested.emit(draft)">
+          {{ 'global.actions.save' | transloco }}
+        </button>
+        <button type="button" (click)="cancelRequested.emit()">
+          {{ 'global.actions.cancel' | transloco }}
+        </button>
+      }
+    } @else {
+      <app-certificate-and-permit-display [item]="item"></app-certificate-and-permit-display>
+      <button
+        type="button"
+        [disabled]="editingItem() !== null"
+        (click)="editRequested.emit(item)"
+      >
+        {{ 'global.actions.edit' | transloco }}
+      </button>
+      <button
+        type="button"
+        [disabled]="editingItem() !== null"
+        (click)="deleteRequested.emit(item.id)"
+      >
+        {{ 'global.actions.remove' | transloco }}
+      </button>
+    }
+  </section>
+}

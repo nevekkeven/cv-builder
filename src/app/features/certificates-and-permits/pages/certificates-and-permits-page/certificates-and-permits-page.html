@@ -1,0 +1,12 @@
+<h1>{{ 'features.certificatesAndPermits.title' | transloco }}</h1>
+<app-certificate-and-permit-list
+  [items]="items()"
+  [editingItem]="editingItem()"
+  [creatingItem]="creatingItem()"
+  (createRequested)="startCreating()"
+  (editRequested)="startEditing($event)"
+  (draftChange)="editingItem.set($event)"
+  (saveRequested)="saveItem($event)"
+  (cancelRequested)="cancelEditing()"
+  (deleteRequested)="deleteItem($event)"
+></app-certificate-and-permit-list>

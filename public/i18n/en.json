@@ -15,7 +15,8 @@
                 "home": "Home",
                 "company": "Company",
                 "job": "Jobs",
-                "cv": "CVs"
+                "cv": "CVs",
+                "certificatesAndPermits": "Certificates and permits"
             }
         }
     },
@@ -53,6 +54,13 @@
                 "jobs": "Work experience",
                 "noJobs": "No jobs available.",
                 "noSelectedJobs": "No jobs selected."
+            }
+        },
+        "certificatesAndPermits": {
+            "title": "Certificates and permits",
+            "fields": {
+                "name": "Name",
+                "date": "Date"
             }
         },
         "address": {

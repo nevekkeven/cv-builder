@@ -1,0 +1,8 @@
+<app-text-input
+  [label]="'features.certificatesAndPermits.fields.name' | transloco"
+  [formField]="itemForm.name"
+></app-text-input>
+<label for="certificate-and-permit-date">
+  {{ 'features.certificatesAndPermits.fields.date' | transloco }}
+</label>
+<input id="certificate-and-permit-date" type="date" [formField]="itemForm.date" />
