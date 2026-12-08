@@ -1,19 +1,36 @@
 {
+    "global": {
+        "actions": {
+            "add": "Add",
+            "edit": "Edit",
+            "save": "Save",
+            "cancel": "Cancel"
+        }
+    },
     "core": {
         "nav-bar": {
             "languages": "Languages",
             "links": {
                 "home": "Home",
-                "company": "Company"
+                "company": "Company",
+                "job": "Jobs"
             }
         }
     },
     "features": {
         "job": {
             "fields": {
+                "company": "Company",
+                "selectCompany": "Select a company",
+                "companyUnavailable": "Company not found",
                 "professionalExperience": {
                     "positionName": "Position name",
-                    "jobPeriod": "Job period"
+                    "jobPeriod": "Job period",
+                    "startMonth": "Start month",
+                    "endMonth": "End month",
+                    "month": "Month",
+                    "year": "Year",
+                    "selectMonth": "Select a month"
                 }
             }
         },

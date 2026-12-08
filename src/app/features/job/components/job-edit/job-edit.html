@@ -1,0 +1,20 @@
+<app-text-input
+  [label]="'features.job.fields.professionalExperience.positionName' | transloco"
+  [formField]="jobForm.positionName"
+></app-text-input>
+<app-month-range-input
+  [legend]="'features.job.fields.professionalExperience.jobPeriod' | transloco"
+  [startLabel]="'features.job.fields.professionalExperience.startMonth' | transloco"
+  [endLabel]="'features.job.fields.professionalExperience.endMonth' | transloco"
+  [monthLabel]="'features.job.fields.professionalExperience.month' | transloco"
+  [yearLabel]="'features.job.fields.professionalExperience.year' | transloco"
+  [selectMonthLabel]="'features.job.fields.professionalExperience.selectMonth' | transloco"
+  [formField]="jobForm.jobPeriod"
+></app-month-range-input>
+<label for="job-company">{{ 'features.job.fields.company' | transloco }}</label>
+<select id="job-company" [formField]="jobForm.companyId">
+  <option value="" disabled>{{ 'features.job.fields.selectCompany' | transloco }}</option>
+  @for (company of companies(); track company.id) {
+    <option [value]="company.id">{{ company.name }}</option>
+  }
+</select>

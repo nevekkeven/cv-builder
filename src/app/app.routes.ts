@@ -9,6 +9,10 @@ export const routes: Routes = [
     { path: 'home', loadComponent: () => import('./features/home/pages/home-page/home-page').then(m => m.HomePage) },
     {
         path: 'company',
-        loadComponent: () => import('./features/company/pages/company-edit-page/company-edit-page').then(m => m.CompanyEditPage)
+        loadComponent: () => import('./features/company/pages/company-list-page/company-list-page').then(m => m.CompanyListPage)
+    },
+    {
+        path: 'job',
+        loadComponent: () => import('./features/job/pages/job-list-page/job-list-page').then(m => m.JobListPage)
     }
 ];

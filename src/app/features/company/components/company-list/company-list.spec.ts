@@ -1,4 +1,5 @@
 import { ComponentFixture, TestBed } from '@angular/core/testing';
+import { TranslocoTestingModule } from '@jsverse/transloco';
 import { CompanyList } from './company-list';
 
 describe('CompanyList', () => {
@@ -7,7 +8,7 @@ describe('CompanyList', () => {
 
   beforeEach(async () => {
     await TestBed.configureTestingModule({
-      imports: [CompanyList],
+      imports: [CompanyList, TranslocoTestingModule.forRoot({ langs: { en: {} } })],
     }).compileComponents();
 
     fixture = TestBed.createComponent(CompanyList);
@@ -48,5 +49,31 @@ describe('CompanyList', () => {
     expect(displays.length).toBe(2);
     expect(text).toContain('Acme');
     expect(text).toContain('Globex');
+  });
+
+  it('replaces the selected company display with CompanyEdit', () => {
+    fixture.componentRef.setInput('editingCompany', component.companies()[0]);
+    fixture.detectChanges();
+
+    expect(fixture.nativeElement.querySelectorAll('app-company-edit').length).toBe(1);
+    expect(fixture.nativeElement.querySelectorAll('app-company-display').length).toBe(1);
+  });
+
+  it('emits requests to add and edit companies', () => {
+    let addRequested = false;
+    let selectedCompanyId: string | undefined;
+    component.createRequested.subscribe(() => {
+      addRequested = true;
+    });
+    component.editRequested.subscribe((company) => {
+      selectedCompanyId = company.id;
+    });
+
+    const buttons = fixture.nativeElement.querySelectorAll('button');
+    buttons[0].click();
+    buttons[1].click();
+
+    expect(addRequested).toBe(true);
+    expect(selectedCompanyId).toBe('company-1');
   });
 });

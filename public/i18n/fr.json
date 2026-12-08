@@ -1,19 +1,36 @@
 {
+        "global": {
+        "actions": {
+            "add": "Ajouter",
+            "edit": "Modifier",
+            "save": "Enregistrer",
+            "cancel": "Annuler"
+        }
+    },
     "core": {
         "nav-bar": {
             "languages": "Langages",
             "links": {
                 "home": "Accueil",
-                "company": "Entreprise"
+                "company": "Entreprise",
+                "job": "Emplois"
             }
         }
     },
     "features": {
         "job": {
             "fields": {
+                "company": "Entreprise",
+                "selectCompany": "Sélectionner une entreprise",
+                "companyUnavailable": "Entreprise introuvable",
                 "professionalExperience": {
                     "positionName": "Nom du poste",
-                    "jobPeriod": "Période d'emploi"
+                    "jobPeriod": "Période d'emploi",
+                    "startMonth": "Mois de début",
+                    "endMonth": "Mois de fin",
+                    "month": "Mois",
+                    "year": "Année",
+                    "selectMonth": "Choisir un mois"
                 }
             }
         },

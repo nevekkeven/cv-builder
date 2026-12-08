@@ -1,0 +1,13 @@
+<article>
+  <h2>{{ job().positionName }}</h2>
+  <p>
+    {{ job().jobPeriod.start.month }}/{{ job().jobPeriod.start.year }}
+    –
+    {{ job().jobPeriod.end.month }}/{{ job().jobPeriod.end.year }}
+  </p>
+  @if (company(); as company) {
+    <app-company-display [company]="company"></app-company-display>
+  } @else {
+    <p>{{ 'features.job.fields.companyUnavailable' | transloco }}</p>
+  }
+</article>

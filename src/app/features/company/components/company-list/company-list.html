@@ -1,3 +1,52 @@
+<button
+  type="button"
+  [disabled]="editingCompany() !== null"
+  (click)="createRequested.emit()"
+>
+  {{ 'global.actions.add' | transloco }}
+</button>
+
+@if (creatingCompany()) {
+  @if (editingCompany(); as draft) {
+    <section>
+      <app-company-edit
+        [value]="draft"
+        (valueChange)="draftChange.emit($event)"
+      ></app-company-edit>
+      <button type="button" (click)="saveRequested.emit(draft)">
+        {{ 'global.actions.save' | transloco }}
+      </button>
+      <button type="button" (click)="cancelRequested.emit()">
+        {{ 'global.actions.cancel' | transloco }}
+      </button>
+    </section>
+  }
+}
+
 @for (company of companies(); track company.id) {
-  <app-company-display [company]="company"></app-company-display>
+  <section>
+    @if (editingCompany()?.id === company.id) {
+      @if (editingCompany(); as draft) {
+        <app-company-edit
+          [value]="draft"
+          (valueChange)="draftChange.emit($event)"
+        ></app-company-edit>
+        <button type="button" (click)="saveRequested.emit(draft)">
+          {{ 'global.actions.save' | transloco }}
+        </button>
+        <button type="button" (click)="cancelRequested.emit()">
+          {{ 'global.actions.cancel' | transloco }}
+        </button>
+      }
+    } @else {
+      <app-company-display [company]="company"></app-company-display>
+      <button
+        type="button"
+        [disabled]="editingCompany() !== null"
+        (click)="editRequested.emit(company)"
+      >
+        {{ 'global.actions.edit' | transloco }}
+      </button>
+    }
+  </section>
 }

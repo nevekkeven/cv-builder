@@ -1,0 +1,10 @@
+<app-company-list
+  [companies]="companies()"
+  [editingCompany]="editingCompany()"
+  [creatingCompany]="creatingCompany()"
+  (createRequested)="startCreating()"
+  (editRequested)="startEditing($event)"
+  (draftChange)="editingCompany.set($event)"
+  (saveRequested)="saveCompany($event)"
+  (cancelRequested)="cancelEditing()"
+></app-company-list>

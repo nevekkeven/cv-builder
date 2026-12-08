@@ -1,0 +1,11 @@
+<app-job-list
+  [jobs]="jobs()"
+  [companies]="companies()"
+  [editingJob]="editingJob()"
+  [creatingJob]="creatingJob()"
+  (createRequested)="startCreating()"
+  (editRequested)="startEditing($event)"
+  (draftChange)="editingJob.set($event)"
+  (saveRequested)="saveJob($event)"
+  (cancelRequested)="cancelEditing()"
+></app-job-list>

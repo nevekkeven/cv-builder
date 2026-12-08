@@ -1,0 +1,53 @@
+<fieldset>
+  <legend>{{ legend() }}</legend>
+  <div>
+    <label for="month-range-start-month">{{ startLabel() }} — {{ monthLabel() }}</label>
+    <select
+      id="month-range-start-month"
+      required
+      [value]="value().start.month"
+      (change)="setMonth('start', $event)"
+    >
+      <option value="" disabled>{{ selectMonthLabel() }}</option>
+      @for (month of months; track month) {
+        <option [value]="month">{{ month }}</option>
+      }
+    </select>
+    <label for="month-range-start-year">{{ startLabel() }} — {{ yearLabel() }}</label>
+    <input
+      id="month-range-start-year"
+      type="number"
+      min="1"
+      max="9999"
+      step="1"
+      required
+      [value]="value().start.year ?? ''"
+      (input)="setYear('start', $event)"
+    />
+  </div>
+  <div>
+    <label for="month-range-end-month">{{ endLabel() }} — {{ monthLabel() }}</label>
+    <select
+      id="month-range-end-month"
+      required
+      [value]="value().end.month"
+      (change)="setMonth('end', $event)"
+    >
+      <option value="" disabled>{{ selectMonthLabel() }}</option>
+      @for (month of months; track month) {
+        <option [value]="month">{{ month }}</option>
+      }
+    </select>
+    <label for="month-range-end-year">{{ endLabel() }} — {{ yearLabel() }}</label>
+    <input
+      id="month-range-end-year"
+      type="number"
+      min="1"
+      max="9999"
+      step="1"
+      required
+      [value]="value().end.year ?? ''"
+      (input)="setYear('end', $event)"
+    />
+  </div>
+</fieldset>

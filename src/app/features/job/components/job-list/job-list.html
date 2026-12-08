@@ -1,0 +1,54 @@
+<button
+  type="button"
+  [disabled]="editingJob() !== null"
+  (click)="createRequested.emit()"
+>
+  {{ 'global.actions.add' | transloco }}
+</button>
+
+@if (creatingJob()) {
+  @if (editingJob(); as draft) {
+    <section>
+      <app-job-edit
+        [value]="draft"
+        [companies]="companies()"
+        (valueChange)="draftChange.emit($event)"
+      ></app-job-edit>
+      <button type="button" [disabled]="!canSave(draft)" (click)="saveRequested.emit(draft)">
+        {{ 'global.actions.save' | transloco }}
+      </button>
+      <button type="button" (click)="cancelRequested.emit()">
+        {{ 'global.actions.cancel' | transloco }}
+      </button>
+    </section>
+  }
+}
+
+@for (job of jobs(); track job.id) {
+  <section>
+    @if (editingJob()?.id === job.id) {
+      @if (editingJob(); as draft) {
+        <app-job-edit
+          [value]="draft"
+          [companies]="companies()"
+          (valueChange)="draftChange.emit($event)"
+        ></app-job-edit>
+        <button type="button" [disabled]="!canSave(draft)" (click)="saveRequested.emit(draft)">
+          {{ 'global.actions.save' | transloco }}
+        </button>
+        <button type="button" (click)="cancelRequested.emit()">
+          {{ 'global.actions.cancel' | transloco }}
+        </button>
+      }
+    } @else {
+      <app-job-display [job]="job" [company]="companyFor(job)"></app-job-display>
+      <button
+        type="button"
+        [disabled]="editingJob() !== null"
+        (click)="editRequested.emit(job)"
+      >
+        {{ 'global.actions.edit' | transloco }}
+      </button>
+    }
+  </section>
+}
