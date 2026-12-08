@@ -1,0 +1,17 @@
+<fieldset>
+  <legend>{{ legend() }}</legend>
+  @for (item of listForm; track $index; let index = $index) {
+    <div>
+      <app-text-input
+        [label]="itemLabel()"
+        [formField]="listForm[index]"
+      ></app-text-input>
+      <button type="button" (click)="removeItem(index)">
+        {{ 'global.actions.remove' | transloco }}
+      </button>
+    </div>
+  }
+  <button type="button" (click)="addItem()">
+    {{ 'global.actions.add' | transloco }}
+  </button>
+</fieldset>

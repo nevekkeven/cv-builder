@@ -26,6 +26,8 @@
                 "companyUnavailable": "Entreprise introuvable",
                 "tasks": "Tâches",
                 "task": "Tâche",
+                "technologies": "Technologies",
+                "technology": "Technologie",
                 "professionalExperience": {
                     "positionName": "Nom du poste",
                     "jobPeriod": "Période d'emploi",

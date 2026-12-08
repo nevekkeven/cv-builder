@@ -19,6 +19,7 @@ describe('JobRepository', () => {
       },
       companyId: 'company-1',
       tasks: ['Build features'],
+      technologies: ['Angular', 'TypeScript'],
     });
 
     expect(created.id).toBeTruthy();
@@ -39,6 +40,7 @@ describe('JobRepository', () => {
       },
       companyId: 'company-1',
       tasks: [],
+      technologies: [],
     })).toThrowError('Job with id "missing" not found.');
   });
 
@@ -54,5 +56,6 @@ describe('JobRepository', () => {
     }]));
 
     expect(repository.getAll()[0].tasks).toEqual([]);
+    expect(repository.getAll()[0].technologies).toEqual([]);
   });
 });

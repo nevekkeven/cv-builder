@@ -6,4 +6,5 @@ export interface Job {
   jobPeriod: MonthRange;
   companyId: string;
   tasks: string[];
+  technologies: string[];
 }

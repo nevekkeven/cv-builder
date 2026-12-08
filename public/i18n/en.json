@@ -26,6 +26,8 @@
                 "companyUnavailable": "Company not found",
                 "tasks": "Tasks",
                 "task": "Task",
+                "technologies": "Technologies",
+                "technology": "Technology",
                 "professionalExperience": {
                     "positionName": "Position name",
                     "jobPeriod": "Job period",

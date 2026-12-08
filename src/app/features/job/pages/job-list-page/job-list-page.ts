@@ -37,6 +37,7 @@ export class JobListPage {
       },
       companyId: '',
       tasks: [],
+      technologies: [],
     });
   }
 
@@ -55,6 +56,7 @@ export class JobListPage {
         jobPeriod: job.jobPeriod,
         companyId: job.companyId,
         tasks: job.tasks,
+        technologies: job.technologies,
       });
     } else {
       this.jobRepository.update(job.id, job);

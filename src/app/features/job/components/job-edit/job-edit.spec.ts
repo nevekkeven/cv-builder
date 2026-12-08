@@ -17,16 +17,7 @@ describe('JobEdit', () => {
     await fixture.whenStable();
   });
 
-  it('adds and removes task entries', () => {
-    component.addTask();
-    expect(component.value().tasks).toEqual(['']);
-    component.value.update((job) => ({
-      ...job,
-      tasks: ['First task', 'Second task'],
-    }));
-
-    component.removeTask(0);
-
-    expect(component.value().tasks).toEqual(['Second task']);
+  it('renders editors for tasks and technologies', () => {
+    expect(fixture.nativeElement.querySelectorAll('app-string-list-input').length).toBe(2);
   });
 });

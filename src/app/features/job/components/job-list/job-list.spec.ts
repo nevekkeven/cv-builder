@@ -46,6 +46,7 @@ describe('JobList', () => {
         },
         companyId: 'company-1',
         tasks: ['Develop features', 'Review code'],
+        technologies: ['Angular', 'TypeScript'],
       },
       {
         id: 'job-2',
@@ -56,6 +57,7 @@ describe('JobList', () => {
         },
         companyId: 'company-2',
         tasks: [],
+        technologies: [],
       },
     ]);
     fixture.componentRef.setInput('companies', companies);
@@ -69,6 +71,8 @@ describe('JobList', () => {
     expect(fixture.nativeElement.textContent).toContain('Globex');
     expect(fixture.nativeElement.textContent).toContain('Develop features');
     expect(fixture.nativeElement.textContent).toContain('Review code');
+    expect(fixture.nativeElement.textContent).toContain('Angular');
+    expect(fixture.nativeElement.textContent).toContain('TypeScript');
 
     fixture.componentRef.setInput('editingJob', component.jobs()[0]);
     fixture.detectChanges();

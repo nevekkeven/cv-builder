@@ -20,4 +20,14 @@
       </ul>
     </section>
   }
+  @if (job().technologies.length > 0) {
+    <section>
+      <h3>{{ 'features.job.fields.technologies' | transloco }}</h3>
+      <ul>
+        @for (technology of job().technologies; track $index) {
+          <li>{{ technology }}</li>
+        }
+      </ul>
+    </section>
+  }
 </article>

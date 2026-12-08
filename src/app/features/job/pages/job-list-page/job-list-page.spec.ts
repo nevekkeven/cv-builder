@@ -68,6 +68,7 @@ describe('JobListPage', () => {
       },
       companyId: company.id,
       tasks: ['Build features'],
+      technologies: ['Angular'],
     };
 
     component.saveJob(newJob);
@@ -80,6 +81,7 @@ describe('JobListPage', () => {
       },
       companyId: company.id,
       tasks: ['Build features'],
+      technologies: ['Angular'],
     }]);
     expect(component.jobs()).toEqual([{ ...newJob, id: 'job-new' }]);
     expect(component.editingJob()).toBeNull();
@@ -96,6 +98,7 @@ describe('JobListPage', () => {
       },
       companyId: company.id,
       tasks: [],
+      technologies: [],
     };
     storedJobs.push(existingJob);
     component.jobs.set([existingJob]);
