@@ -1,0 +1,17 @@
+<app-text-input
+  [label]="'features.education.fields.name' | transloco"
+  [formField]="educationForm.name"
+></app-text-input>
+<app-text-input
+  [label]="'features.education.fields.place' | transloco"
+  [formField]="educationForm.place"
+></app-text-input>
+<app-month-range-input
+  [legend]="'features.education.fields.educationPeriod' | transloco"
+  [startLabel]="'features.education.fields.startMonth' | transloco"
+  [endLabel]="'features.education.fields.endMonth' | transloco"
+  [monthLabel]="'features.education.fields.month' | transloco"
+  [yearLabel]="'features.education.fields.year' | transloco"
+  [selectMonthLabel]="'features.education.fields.selectMonth' | transloco"
+  [formField]="educationForm.educationPeriod"
+></app-month-range-input>

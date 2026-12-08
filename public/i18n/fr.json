@@ -17,7 +17,8 @@
                 "job": "Emplois",
                 "cv": "CV",
                 "certificatesAndPermits": "Certificats et permis",
-                "distinction": "Distinctions"
+                "distinction": "Distinctions",
+                "education": "Formations"
             }
         }
     },
@@ -69,6 +70,19 @@
             "fields": {
                 "name": "Nom",
                 "date": "Date"
+            }
+        },
+        "education": {
+            "title": "Formations",
+            "fields": {
+                "name": "Nom",
+                "place": "Endroit",
+                "educationPeriod": "Période de formation",
+                "startMonth": "Début",
+                "endMonth": "Fin",
+                "month": "Mois",
+                "year": "Année",
+                "selectMonth": "Choisir un mois"
             }
         },
         "address": {

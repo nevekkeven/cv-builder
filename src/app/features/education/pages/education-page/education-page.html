@@ -1,0 +1,12 @@
+<h1>{{ 'features.education.title' | transloco }}</h1>
+<app-education-list
+  [educations]="educations()"
+  [editingEducation]="editingEducation()"
+  [creatingEducation]="creatingEducation()"
+  (createRequested)="startCreating()"
+  (editRequested)="startEditing($event)"
+  (draftChange)="editingEducation.set($event)"
+  (saveRequested)="saveEducation($event)"
+  (cancelRequested)="cancelEditing()"
+  (deleteRequested)="deleteEducation($event)"
+></app-education-list>

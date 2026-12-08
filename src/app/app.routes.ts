@@ -28,5 +28,10 @@ export const routes: Routes = [
         path: 'distinction',
         loadComponent: () => import('./features/distinction/pages/distinction-page/distinction-page')
             .then(m => m.DistinctionPage)
+    },
+    {
+        path: 'education',
+        loadComponent: () => import('./features/education/pages/education-page/education-page')
+            .then(m => m.EducationPage)
     }
 ];

@@ -1,0 +1,59 @@
+<button
+  type="button"
+  [disabled]="editingEducation() !== null"
+  (click)="createRequested.emit()"
+>
+  {{ 'global.actions.add' | transloco }}
+</button>
+
+@if (creatingEducation()) {
+  @if (editingEducation(); as draft) {
+    <section>
+      <app-education-edit
+        [value]="draft"
+        (valueChange)="draftChange.emit($event)"
+      ></app-education-edit>
+      <button type="button" [disabled]="!canSave(draft)" (click)="saveRequested.emit(draft)">
+        {{ 'global.actions.save' | transloco }}
+      </button>
+      <button type="button" (click)="cancelRequested.emit()">
+        {{ 'global.actions.cancel' | transloco }}
+      </button>
+    </section>
+  }
+}
+
+@for (education of educations(); track education.id) {
+  <section>
+    @if (editingEducation()?.id === education.id) {
+      @if (editingEducation(); as draft) {
+        <app-education-edit
+          [value]="draft"
+          (valueChange)="draftChange.emit($event)"
+        ></app-education-edit>
+        <button type="button" [disabled]="!canSave(draft)" (click)="saveRequested.emit(draft)">
+          {{ 'global.actions.save' | transloco }}
+        </button>
+        <button type="button" (click)="cancelRequested.emit()">
+          {{ 'global.actions.cancel' | transloco }}
+        </button>
+      }
+    } @else {
+      <app-education-display [education]="education"></app-education-display>
+      <button
+        type="button"
+        [disabled]="editingEducation() !== null"
+        (click)="editRequested.emit(education)"
+      >
+        {{ 'global.actions.edit' | transloco }}
+      </button>
+      <button
+        type="button"
+        [disabled]="editingEducation() !== null"
+        (click)="deleteRequested.emit(education.id)"
+      >
+        {{ 'global.actions.remove' | transloco }}
+      </button>
+    }
+  </section>
+}

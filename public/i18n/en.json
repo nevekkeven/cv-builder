@@ -17,7 +17,8 @@
                 "job": "Jobs",
                 "cv": "CVs",
                 "certificatesAndPermits": "Certificates and permits",
-                "distinction": "Distinctions"
+                "distinction": "Distinctions",
+                "education": "Education"
             }
         }
     },
@@ -69,6 +70,19 @@
             "fields": {
                 "name": "Name",
                 "date": "Date"
+            }
+        },
+        "education": {
+            "title": "Education",
+            "fields": {
+                "name": "Name",
+                "place": "Location",
+                "educationPeriod": "Education period",
+                "startMonth": "Start",
+                "endMonth": "End",
+                "month": "Month",
+                "year": "Year",
+                "selectMonth": "Select a month"
             }
         },
         "address": {
