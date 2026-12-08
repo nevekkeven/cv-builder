@@ -16,7 +16,8 @@
                 "company": "Entreprise",
                 "job": "Emplois",
                 "cv": "CV",
-                "certificatesAndPermits": "Certificats et permis"
+                "certificatesAndPermits": "Certificats et permis",
+                "distinction": "Distinctions"
             }
         }
     },
@@ -58,6 +59,13 @@
         },
         "certificatesAndPermits": {
             "title": "Certificats et permis",
+            "fields": {
+                "name": "Nom",
+                "date": "Date"
+            }
+        },
+        "distinction": {
+            "title": "Distinctions",
             "fields": {
                 "name": "Nom",
                 "date": "Date"

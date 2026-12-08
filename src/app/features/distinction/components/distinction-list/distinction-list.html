@@ -1,0 +1,59 @@
+<button
+  type="button"
+  [disabled]="editingDistinction() !== null"
+  (click)="createRequested.emit()"
+>
+  {{ 'global.actions.add' | transloco }}
+</button>
+
+@if (creatingDistinction()) {
+  @if (editingDistinction(); as draft) {
+    <section>
+      <app-distinction-edit
+        [value]="draft"
+        (valueChange)="draftChange.emit($event)"
+      ></app-distinction-edit>
+      <button type="button" [disabled]="!canSave(draft)" (click)="saveRequested.emit(draft)">
+        {{ 'global.actions.save' | transloco }}
+      </button>
+      <button type="button" (click)="cancelRequested.emit()">
+        {{ 'global.actions.cancel' | transloco }}
+      </button>
+    </section>
+  }
+}
+
+@for (distinction of distinctions(); track distinction.id) {
+  <section>
+    @if (editingDistinction()?.id === distinction.id) {
+      @if (editingDistinction(); as draft) {
+        <app-distinction-edit
+          [value]="draft"
+          (valueChange)="draftChange.emit($event)"
+        ></app-distinction-edit>
+        <button type="button" [disabled]="!canSave(draft)" (click)="saveRequested.emit(draft)">
+          {{ 'global.actions.save' | transloco }}
+        </button>
+        <button type="button" (click)="cancelRequested.emit()">
+          {{ 'global.actions.cancel' | transloco }}
+        </button>
+      }
+    } @else {
+      <app-distinction-display [distinction]="distinction"></app-distinction-display>
+      <button
+        type="button"
+        [disabled]="editingDistinction() !== null"
+        (click)="editRequested.emit(distinction)"
+      >
+        {{ 'global.actions.edit' | transloco }}
+      </button>
+      <button
+        type="button"
+        [disabled]="editingDistinction() !== null"
+        (click)="deleteRequested.emit(distinction.id)"
+      >
+        {{ 'global.actions.remove' | transloco }}
+      </button>
+    }
+  </section>
+}

@@ -1,0 +1,12 @@
+<h1>{{ 'features.distinction.title' | transloco }}</h1>
+<app-distinction-list
+  [distinctions]="distinctions()"
+  [editingDistinction]="editingDistinction()"
+  [creatingDistinction]="creatingDistinction()"
+  (createRequested)="startCreating()"
+  (editRequested)="startEditing($event)"
+  (draftChange)="editingDistinction.set($event)"
+  (saveRequested)="saveDistinction($event)"
+  (cancelRequested)="cancelEditing()"
+  (deleteRequested)="deleteDistinction($event)"
+></app-distinction-list>

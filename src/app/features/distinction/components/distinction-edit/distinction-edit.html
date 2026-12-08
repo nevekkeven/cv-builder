@@ -1,0 +1,6 @@
+<app-text-input
+  [label]="'features.distinction.fields.name' | transloco"
+  [formField]="distinctionForm.name"
+></app-text-input>
+<label for="distinction-date">{{ 'features.distinction.fields.date' | transloco }}</label>
+<input id="distinction-date" type="date" [formField]="distinctionForm.date" />

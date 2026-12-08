@@ -23,5 +23,10 @@ export const routes: Routes = [
         path: 'certificates-and-permits',
         loadComponent: () => import('./features/certificates-and-permits/pages/certificates-and-permits-page/certificates-and-permits-page')
             .then(m => m.CertificatesAndPermitsPage)
+    },
+    {
+        path: 'distinction',
+        loadComponent: () => import('./features/distinction/pages/distinction-page/distinction-page')
+            .then(m => m.DistinctionPage)
     }
 ];
