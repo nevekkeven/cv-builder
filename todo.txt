@@ -1,1 +1,3 @@
 Component address display
+Component cv avec transclusion pour acceillir différent template de cv
+Template cv comppacte et aéré

@@ -1,0 +1,1 @@
+export type Translatable = Partial<Record<'fr' | 'en' | 'es', string>>;
