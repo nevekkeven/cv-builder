@@ -37,7 +37,14 @@ describe('CvEdit', () => {
   });
 
   it('updates the selected job IDs when a checkbox changes', () => {
-    const checkbox = fixture.nativeElement.querySelector('input[type="checkbox"]');
+    const checkbox = Array.from(
+      fixture.nativeElement.querySelectorAll('input[type="checkbox"]') as NodeListOf<HTMLInputElement>,
+    ).find((input) => input.parentElement?.textContent?.includes('Developer'));
+    expect(checkbox).toBeTruthy();
+    if (!checkbox) {
+      return;
+    }
+
     checkbox.checked = true;
     checkbox.dispatchEvent(new Event('change'));
 
