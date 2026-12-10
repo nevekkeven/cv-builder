@@ -2,6 +2,9 @@ import { Component, input, model } from '@angular/core';
 import { form, FormField, FormValueControl, readonly, required } from '@angular/forms/signals';
 import { TranslocoPipe } from '@jsverse/transloco';
 import { TextInput } from '../../../../common/components/input/input';
+import { CertificateAndPermit } from '../../../certificates-and-permits/types';
+import { Distinction } from '../../../distinction/types';
+import { Education } from '../../../education/types';
 import { Job } from '../../../job/types';
 import { Cv } from '../../types';
 
@@ -12,11 +15,17 @@ import { Cv } from '../../types';
 })
 export class CvEdit implements FormValueControl<Cv> {
   jobs = input.required<Job[]>();
+  educations = input.required<Education[]>();
+  certificatesAndPermits = input.required<CertificateAndPermit[]>();
+  distinctions = input.required<Distinction[]>();
 
   value = model<Cv>({
     id: '',
     name: '',
     jobIds: [],
+    educationIds: [],
+    certificateAndPermitIds: [],
+    distinctionIds: [],
   });
 
   cvForm = form(this.value, (path) => {
@@ -35,6 +44,48 @@ export class CvEdit implements FormValueControl<Cv> {
       jobIds: selected
         ? [...new Set([...cv.jobIds, jobId])]
         : cv.jobIds.filter((id) => id !== jobId),
+    }));
+  }
+
+  isEducationSelected(educationId: string): boolean {
+    return this.value().educationIds.includes(educationId);
+  }
+
+  toggleEducation(educationId: string, event: Event): void {
+    const selected = (event.currentTarget as HTMLInputElement).checked;
+    this.value.update((cv) => ({
+      ...cv,
+      educationIds: selected
+        ? [...new Set([...cv.educationIds, educationId])]
+        : cv.educationIds.filter((id) => id !== educationId),
+    }));
+  }
+
+  isCertificateAndPermitSelected(id: string): boolean {
+    return this.value().certificateAndPermitIds.includes(id);
+  }
+
+  toggleCertificateAndPermit(id: string, event: Event): void {
+    const selected = (event.currentTarget as HTMLInputElement).checked;
+    this.value.update((cv) => ({
+      ...cv,
+      certificateAndPermitIds: selected
+        ? [...new Set([...cv.certificateAndPermitIds, id])]
+        : cv.certificateAndPermitIds.filter((itemId) => itemId !== id),
+    }));
+  }
+
+  isDistinctionSelected(distinctionId: string): boolean {
+    return this.value().distinctionIds.includes(distinctionId);
+  }
+
+  toggleDistinction(distinctionId: string, event: Event): void {
+    const selected = (event.currentTarget as HTMLInputElement).checked;
+    this.value.update((cv) => ({
+      ...cv,
+      distinctionIds: selected
+        ? [...new Set([...cv.distinctionIds, distinctionId])]
+        : cv.distinctionIds.filter((id) => id !== distinctionId),
     }));
   }
 }

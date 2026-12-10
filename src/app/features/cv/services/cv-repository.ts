@@ -8,7 +8,15 @@ export class CvRepository {
   getAll(): Cv[] {
     const data = localStorage.getItem(this.storageKey);
 
-    return data ? JSON.parse(data) as Cv[] : [];
+    return data
+      ? (JSON.parse(data) as Cv[]).map((cv) => ({
+          ...cv,
+          jobIds: cv.jobIds ?? [],
+          educationIds: cv.educationIds ?? [],
+          certificateAndPermitIds: cv.certificateAndPermitIds ?? [],
+          distinctionIds: cv.distinctionIds ?? [],
+        }))
+      : [];
   }
 
   create(cv: Omit<Cv, 'id'>): Cv {

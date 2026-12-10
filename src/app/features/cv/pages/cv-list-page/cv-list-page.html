@@ -14,6 +14,9 @@
       <app-cv-edit
         [value]="cv"
         [jobs]="jobs()"
+        [educations]="educations()"
+        [certificatesAndPermits]="certificatesAndPermits()"
+        [distinctions]="distinctions()"
         (valueChange)="editingCv.set($event)"
       ></app-cv-edit>
       <button type="button" [disabled]="!canSave(cv)" (click)="saveCv(cv)">
@@ -33,6 +36,9 @@
         <app-cv-edit
           [value]="draft"
           [jobs]="jobs()"
+          [educations]="educations()"
+          [certificatesAndPermits]="certificatesAndPermits()"
+          [distinctions]="distinctions()"
           (valueChange)="editingCv.set($event)"
         ></app-cv-edit>
         <button type="button" [disabled]="!canSave(draft)" (click)="saveCv(draft)">
@@ -47,6 +53,9 @@
         [cv]="cv"
         [jobs]="jobsFor(cv)"
         [companies]="companies()"
+        [educations]="educationsFor(cv)"
+        [certificatesAndPermits]="certificatesAndPermitsFor(cv)"
+        [distinctions]="distinctionsFor(cv)"
       ></app-cv-display>
       <button
         type="button"

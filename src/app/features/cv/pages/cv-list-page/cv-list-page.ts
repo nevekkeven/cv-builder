@@ -2,6 +2,12 @@ import { Component, inject, signal } from '@angular/core';
 import { TranslocoPipe } from '@jsverse/transloco';
 import { CompanyRepository } from '../../../company/services/company-repository';
 import { Company } from '../../../company/types';
+import { CertificateAndPermitRepository } from '../../../certificates-and-permits/services/certificate-and-permit-repository';
+import { CertificateAndPermit } from '../../../certificates-and-permits/types';
+import { DistinctionRepository } from '../../../distinction/services/distinction-repository';
+import { Distinction } from '../../../distinction/types';
+import { EducationRepository } from '../../../education/services/education-repository';
+import { Education } from '../../../education/types';
 import { JobRepository } from '../../../job/services/job-repository';
 import { Job } from '../../../job/types';
 import { CvDisplay } from '../../components/cv-display/cv-display';
@@ -18,10 +24,16 @@ export class CvListPage {
   private readonly cvRepository = inject(CvRepository);
   private readonly jobRepository = inject(JobRepository);
   private readonly companyRepository = inject(CompanyRepository);
+  private readonly educationRepository = inject(EducationRepository);
+  private readonly certificateAndPermitRepository = inject(CertificateAndPermitRepository);
+  private readonly distinctionRepository = inject(DistinctionRepository);
 
   cvs = signal(this.cvRepository.getAll());
   jobs = signal(this.jobRepository.getAll());
   companies = signal(this.companyRepository.getAll());
+  educations = signal(this.educationRepository.getAll());
+  certificatesAndPermits = signal(this.certificateAndPermitRepository.getAll());
+  distinctions = signal(this.distinctionRepository.getAll());
   editingCv = signal<Cv | null>(null);
   creatingCv = signal(false);
 
@@ -31,12 +43,21 @@ export class CvListPage {
       id: '',
       name: '',
       jobIds: [],
+      educationIds: [],
+      certificateAndPermitIds: [],
+      distinctionIds: [],
     });
   }
 
   startEditing(cv: Cv): void {
     this.creatingCv.set(false);
-    this.editingCv.set({ ...cv, jobIds: [...cv.jobIds] });
+    this.editingCv.set({
+      ...cv,
+      jobIds: [...cv.jobIds],
+      educationIds: [...cv.educationIds],
+      certificateAndPermitIds: [...cv.certificateAndPermitIds],
+      distinctionIds: [...cv.distinctionIds],
+    });
   }
 
   saveCv(cv: Cv): void {
@@ -45,16 +66,29 @@ export class CvListPage {
     }
 
     const availableJobIds = new Set(this.jobs().map((job) => job.id));
+    const availableEducationIds = new Set(this.educations().map((education) => education.id));
+    const availableCertificateAndPermitIds = new Set(
+      this.certificatesAndPermits().map((item) => item.id),
+    );
+    const availableDistinctionIds = new Set(this.distinctions().map((distinction) => distinction.id));
     const savedCv = {
       ...cv,
       name: cv.name.trim(),
       jobIds: cv.jobIds.filter((jobId) => availableJobIds.has(jobId)),
+      educationIds: cv.educationIds.filter((id) => availableEducationIds.has(id)),
+      certificateAndPermitIds: cv.certificateAndPermitIds.filter((id) =>
+        availableCertificateAndPermitIds.has(id),
+      ),
+      distinctionIds: cv.distinctionIds.filter((id) => availableDistinctionIds.has(id)),
     };
 
     if (this.creatingCv()) {
       this.cvRepository.create({
         name: savedCv.name,
         jobIds: savedCv.jobIds,
+        educationIds: savedCv.educationIds,
+        certificateAndPermitIds: savedCv.certificateAndPermitIds,
+        distinctionIds: savedCv.distinctionIds,
       });
     } else {
       this.cvRepository.update(savedCv.id, savedCv);
@@ -75,6 +109,29 @@ export class CvListPage {
     return cv.jobIds
       .map((jobId) => jobsById.get(jobId))
       .filter((job): job is Job => job !== undefined);
+  }
+
+  educationsFor(cv: Cv): Education[] {
+    const educationsById = new Map(this.educations().map((education) => [education.id, education]));
+    return cv.educationIds
+      .map((id) => educationsById.get(id))
+      .filter((education): education is Education => education !== undefined);
+  }
+
+  certificatesAndPermitsFor(cv: Cv): CertificateAndPermit[] {
+    const itemsById = new Map(this.certificatesAndPermits().map((item) => [item.id, item]));
+    return cv.certificateAndPermitIds
+      .map((id) => itemsById.get(id))
+      .filter((item): item is CertificateAndPermit => item !== undefined);
+  }
+
+  distinctionsFor(cv: Cv): Distinction[] {
+    const distinctionsById = new Map(
+      this.distinctions().map((distinction) => [distinction.id, distinction]),
+    );
+    return cv.distinctionIds
+      .map((id) => distinctionsById.get(id))
+      .filter((distinction): distinction is Distinction => distinction !== undefined);
   }
 
   canSave(cv: Cv): boolean {

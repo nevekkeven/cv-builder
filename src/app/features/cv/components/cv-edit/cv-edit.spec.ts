@@ -26,6 +26,9 @@ describe('CvEdit', () => {
         technologies: [],
       },
     ]);
+    fixture.componentRef.setInput('educations', []);
+    fixture.componentRef.setInput('certificatesAndPermits', []);
+    fixture.componentRef.setInput('distinctions', []);
     await fixture.whenStable();
   });
 
@@ -35,5 +38,19 @@ describe('CvEdit', () => {
     checkbox.dispatchEvent(new Event('change'));
 
     expect(component.value().jobIds).toEqual(['job-1']);
+  });
+
+  it('updates selected education, certificate, and distinction IDs', () => {
+    const educationEvent = { currentTarget: { checked: true } } as unknown as Event;
+    const certificateEvent = { currentTarget: { checked: true } } as unknown as Event;
+    const distinctionEvent = { currentTarget: { checked: true } } as unknown as Event;
+
+    component.toggleEducation('education-1', educationEvent);
+    component.toggleCertificateAndPermit('certificate-1', certificateEvent);
+    component.toggleDistinction('distinction-1', distinctionEvent);
+
+    expect(component.value().educationIds).toEqual(['education-1']);
+    expect(component.value().certificateAndPermitIds).toEqual(['certificate-1']);
+    expect(component.value().distinctionIds).toEqual(['distinction-1']);
   });
 });

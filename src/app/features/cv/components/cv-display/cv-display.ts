@@ -1,12 +1,24 @@
 import { Component, input } from '@angular/core';
 import { TranslocoPipe } from '@jsverse/transloco';
 import { Company } from '../../../company/types';
+import { CertificateAndPermitDisplay } from '../../../certificates-and-permits/components/certificate-and-permit-display/certificate-and-permit-display';
+import { CertificateAndPermit } from '../../../certificates-and-permits/types';
+import { DistinctionDisplay } from '../../../distinction/components/distinction-display/distinction-display';
+import { Distinction } from '../../../distinction/types';
+import { EducationDisplay } from '../../../education/components/education-display/education-display';
+import { Education } from '../../../education/types';
 import { JobDisplay } from '../../../job/components/job-display/job-display';
 import { Job } from '../../../job/types';
 import { Cv } from '../../types';
 
 @Component({
-  imports: [JobDisplay, TranslocoPipe],
+  imports: [
+    JobDisplay,
+    EducationDisplay,
+    CertificateAndPermitDisplay,
+    DistinctionDisplay,
+    TranslocoPipe,
+  ],
   selector: 'app-cv-display',
   templateUrl: './cv-display.html',
 })
@@ -14,6 +26,9 @@ export class CvDisplay {
   cv = input.required<Cv>();
   jobs = input.required<Job[]>();
   companies = input.required<Company[]>();
+  educations = input.required<Education[]>();
+  certificatesAndPermits = input.required<CertificateAndPermit[]>();
+  distinctions = input.required<Distinction[]>();
 
   companyFor(job: Job): Company | null {
     return this.companies().find((company) => company.id === job.companyId) ?? null;

@@ -55,7 +55,13 @@
                 "name": "CV name",
                 "jobs": "Work experience",
                 "noJobs": "No jobs available.",
-                "noSelectedJobs": "No jobs selected."
+                "noSelectedJobs": "No jobs selected.",
+                "education": "Education",
+                "noEducation": "No education available.",
+                "certificatesAndPermits": "Certificates and permits",
+                "noCertificatesAndPermits": "No certificates or permits available.",
+                "distinctions": "Distinctions",
+                "noDistinctions": "No distinctions available."
             }
         },
         "certificatesAndPermits": {

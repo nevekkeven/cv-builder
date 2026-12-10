@@ -14,6 +14,9 @@ describe('CvRepository', () => {
     const created = repository.create({
       name: 'Frontend Developer',
       jobIds: ['job-1'],
+      educationIds: ['education-1'],
+      certificateAndPermitIds: ['certificate-1'],
+      distinctionIds: ['distinction-1'],
     });
 
     expect(created.id).toBeTruthy();
@@ -24,11 +27,31 @@ describe('CvRepository', () => {
     expect(repository.getAll()).toEqual([updated]);
   });
 
+  it('initializes new selection arrays for existing CVs', () => {
+    localStorage.setItem('cvs', JSON.stringify([{
+      id: 'existing',
+      name: 'Legacy CV',
+      jobIds: ['job-1'],
+    }]));
+
+    expect(repository.getAll()).toEqual([{
+      id: 'existing',
+      name: 'Legacy CV',
+      jobIds: ['job-1'],
+      educationIds: [],
+      certificateAndPermitIds: [],
+      distinctionIds: [],
+    }]);
+  });
+
   it('throws when updating a missing CV', () => {
     expect(() => repository.update('missing', {
       id: 'missing',
       name: 'Frontend Developer',
       jobIds: [],
+      educationIds: [],
+      certificateAndPermitIds: [],
+      distinctionIds: [],
     })).toThrowError('CV with id "missing" not found.');
   });
 });

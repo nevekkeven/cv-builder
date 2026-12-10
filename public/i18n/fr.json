@@ -55,7 +55,13 @@
                 "name": "Nom du CV",
                 "jobs": "Expériences professionnelles",
                 "noJobs": "Aucun emploi disponible.",
-                "noSelectedJobs": "Aucun emploi sélectionné."
+                "noSelectedJobs": "Aucun emploi sélectionné.",
+                "education": "Formations",
+                "noEducation": "Aucune formation disponible.",
+                "certificatesAndPermits": "Attestations et permis",
+                "noCertificatesAndPermits": "Aucune attestation ni aucun permis disponible.",
+                "distinctions": "Distinctions",
+                "noDistinctions": "Aucune distinction disponible."
             }
         },
         "certificatesAndPermits": {

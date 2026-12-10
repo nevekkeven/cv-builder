@@ -20,3 +20,57 @@
     }
   }
 </fieldset>
+
+<fieldset>
+  <legend>{{ 'features.cv.fields.education' | transloco }}</legend>
+  @if (educations().length === 0) {
+    <p>{{ 'features.cv.fields.noEducation' | transloco }}</p>
+  } @else {
+    @for (education of educations(); track education.id) {
+      <label>
+        <input
+          type="checkbox"
+          [checked]="isEducationSelected(education.id)"
+          (change)="toggleEducation(education.id, $event)"
+        />
+        {{ education.name }} — {{ education.place }}
+      </label>
+    }
+  }
+</fieldset>
+
+<fieldset>
+  <legend>{{ 'features.cv.fields.certificatesAndPermits' | transloco }}</legend>
+  @if (certificatesAndPermits().length === 0) {
+    <p>{{ 'features.cv.fields.noCertificatesAndPermits' | transloco }}</p>
+  } @else {
+    @for (item of certificatesAndPermits(); track item.id) {
+      <label>
+        <input
+          type="checkbox"
+          [checked]="isCertificateAndPermitSelected(item.id)"
+          (change)="toggleCertificateAndPermit(item.id, $event)"
+        />
+        {{ item.name }} — {{ item.date }}
+      </label>
+    }
+  }
+</fieldset>
+
+<fieldset>
+  <legend>{{ 'features.cv.fields.distinctions' | transloco }}</legend>
+  @if (distinctions().length === 0) {
+    <p>{{ 'features.cv.fields.noDistinctions' | transloco }}</p>
+  } @else {
+    @for (distinction of distinctions(); track distinction.id) {
+      <label>
+        <input
+          type="checkbox"
+          [checked]="isDistinctionSelected(distinction.id)"
+          (change)="toggleDistinction(distinction.id, $event)"
+        />
+        {{ distinction.name }} — {{ distinction.date }}
+      </label>
+    }
+  }
+</fieldset>

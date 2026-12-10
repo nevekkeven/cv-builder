@@ -7,4 +7,28 @@
       <app-job-display [job]="job" [company]="companyFor(job)"></app-job-display>
     }
   }
+  <section>
+    <h3>{{ 'features.cv.fields.education' | transloco }}</h3>
+    @for (education of educations(); track education.id) {
+      <app-education-display [education]="education"></app-education-display>
+    } @empty {
+      <p>{{ 'features.cv.fields.noEducation' | transloco }}</p>
+    }
+  </section>
+  <section>
+    <h3>{{ 'features.cv.fields.certificatesAndPermits' | transloco }}</h3>
+    @for (item of certificatesAndPermits(); track item.id) {
+      <app-certificate-and-permit-display [item]="item"></app-certificate-and-permit-display>
+    } @empty {
+      <p>{{ 'features.cv.fields.noCertificatesAndPermits' | transloco }}</p>
+    }
+  </section>
+  <section>
+    <h3>{{ 'features.cv.fields.distinctions' | transloco }}</h3>
+    @for (distinction of distinctions(); track distinction.id) {
+      <app-distinction-display [distinction]="distinction"></app-distinction-display>
+    } @empty {
+      <p>{{ 'features.cv.fields.noDistinctions' | transloco }}</p>
+    }
+  </section>
 </article>

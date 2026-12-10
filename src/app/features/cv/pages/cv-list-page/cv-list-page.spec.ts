@@ -1,6 +1,9 @@
 import { ComponentFixture, TestBed } from '@angular/core/testing';
 import { TranslocoTestingModule } from '@jsverse/transloco';
 import { CompanyRepository } from '../../../company/services/company-repository';
+import { CertificateAndPermitRepository } from '../../../certificates-and-permits/services/certificate-and-permit-repository';
+import { DistinctionRepository } from '../../../distinction/services/distinction-repository';
+import { EducationRepository } from '../../../education/services/education-repository';
 import { JobRepository } from '../../../job/services/job-repository';
 import { CvRepository } from '../../services/cv-repository';
 import { Cv } from '../../types';
@@ -44,6 +47,9 @@ describe('CvListPage', () => {
         { provide: CvRepository, useValue: cvRepository },
         { provide: JobRepository, useValue: { getAll: () => jobs } },
         { provide: CompanyRepository, useValue: { getAll: () => [] } },
+        { provide: EducationRepository, useValue: { getAll: () => [] } },
+        { provide: CertificateAndPermitRepository, useValue: { getAll: () => [] } },
+        { provide: DistinctionRepository, useValue: { getAll: () => [] } },
       ],
     }).compileComponents();
 
@@ -58,19 +64,32 @@ describe('CvListPage', () => {
       id: '',
       name: 'Frontend',
       jobIds: ['job-1'],
+      educationIds: [],
+      certificateAndPermitIds: [],
+      distinctionIds: [],
     });
 
     expect(component.cvs()).toEqual([{
       id: 'cv-1',
       name: 'Frontend',
       jobIds: ['job-1'],
+      educationIds: [],
+      certificateAndPermitIds: [],
+      distinctionIds: [],
     }]);
     expect(component.editingCv()).toBeNull();
     expect(component.creatingCv()).toBe(false);
   });
 
   it('updates an existing CV', () => {
-    const cv: Cv = { id: 'cv-existing', name: 'Frontend', jobIds: ['job-1'] };
+    const cv: Cv = {
+      id: 'cv-existing',
+      name: 'Frontend',
+      jobIds: ['job-1'],
+      educationIds: [],
+      certificateAndPermitIds: [],
+      distinctionIds: [],
+    };
     storedCvs.push(cv);
     component.cvs.set([cv]);
     component.startEditing(cv);
