@@ -16,6 +16,7 @@
                 "company": "Entreprise",
                 "contact": "Contact",
                 "summary": "Résumé",
+                "link": "Liens",
                 "job": "Emplois",
                 "cv": "CV",
                 "certificatesAndPermits": "Certificats et permis",
@@ -66,6 +67,8 @@
                 "name": "Nom du CV",
                 "summaries": "Résumé",
                 "noSummaries": "Aucun résumé disponible.",
+                "links": "Liens",
+                "noLinks": "Aucun lien disponible.",
                 "jobs": "Expériences professionnelles",
                 "noJobs": "Aucun emploi disponible.",
                 "noSelectedJobs": "Aucun emploi sélectionné.",
@@ -98,6 +101,12 @@
             "title": "Résumé",
             "fields": {
                 "text": "Texte du résumé"
+            }
+        },
+        "link": {
+            "title": "Liens",
+            "fields": {
+                "link": "Adresse du lien"
             }
         },
         "education": {

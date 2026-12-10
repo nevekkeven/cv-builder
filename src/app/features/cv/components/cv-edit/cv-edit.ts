@@ -3,6 +3,7 @@ import { form, FormField, FormValueControl, readonly, required } from '@angular/
 import { TranslocoPipe } from '@jsverse/transloco';
 import { TextInput } from '../../../../common/components/input/input';
 import { Summary } from '../../../summary/types';
+import { Link } from '../../../link/types';
 import { CertificateAndPermit } from '../../../certificates-and-permits/types';
 import { Distinction } from '../../../distinction/types';
 import { Education } from '../../../education/types';
@@ -16,6 +17,7 @@ import { Cv } from '../../types';
 })
 export class CvEdit implements FormValueControl<Cv> {
   summaries = input.required<Summary[]>();
+  links = input.required<Link[]>();
   jobs = input.required<Job[]>();
   educations = input.required<Education[]>();
   certificatesAndPermits = input.required<CertificateAndPermit[]>();
@@ -25,6 +27,7 @@ export class CvEdit implements FormValueControl<Cv> {
     id: '',
     name: '',
     summaryIds: [],
+    linkIds: [],
     jobIds: [],
     educationIds: [],
     certificateAndPermitIds: [],
@@ -53,6 +56,24 @@ export class CvEdit implements FormValueControl<Cv> {
   summaryPreview(summary: Summary): string {
     const text = summary.text.replace(/\s+/g, ' ').trim();
     return text.length > 100 ? `${text.slice(0, 100)}...` : text;
+  }
+
+  isLinkSelected(linkId: string): boolean {
+    return this.value().linkIds.includes(linkId);
+  }
+
+  toggleLink(linkId: string, event: Event): void {
+    const selected = (event.currentTarget as HTMLInputElement).checked;
+    this.value.update((cv) => ({
+      ...cv,
+      linkIds: selected
+        ? [...new Set([...cv.linkIds, linkId])]
+        : cv.linkIds.filter((id) => id !== linkId),
+    }));
+  }
+
+  linkPreview(link: Link): string {
+    return link.link.length > 100 ? `${link.link.slice(0, 100)}...` : link.link;
   }
 
   isJobSelected(jobId: string): boolean {

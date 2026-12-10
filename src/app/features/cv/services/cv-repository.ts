@@ -12,6 +12,7 @@ export class CvRepository {
       ? (JSON.parse(data) as Cv[]).map((cv) => ({
           ...cv,
         summaryIds: cv.summaryIds ?? [],
+        linkIds: cv.linkIds ?? [],
           jobIds: cv.jobIds ?? [],
           educationIds: cv.educationIds ?? [],
           certificateAndPermitIds: cv.certificateAndPermitIds ?? [],

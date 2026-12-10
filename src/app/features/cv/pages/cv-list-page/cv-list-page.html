@@ -14,6 +14,7 @@
       <app-cv-edit
         [value]="cv"
         [summaries]="summaries()"
+        [links]="links()"
         [jobs]="jobs()"
         [educations]="educations()"
         [certificatesAndPermits]="certificatesAndPermits()"
@@ -37,6 +38,7 @@
         <app-cv-edit
           [value]="draft"
           [summaries]="summaries()"
+          [links]="links()"
           [jobs]="jobs()"
           [educations]="educations()"
           [certificatesAndPermits]="certificatesAndPermits()"
@@ -55,6 +57,7 @@
         [cv]="cv"
         [contact]="contact()"
         [summaries]="summariesFor(cv)"
+        [links]="linksFor(cv)"
         [jobs]="jobsFor(cv)"
         [companies]="companies()"
         [educations]="educationsFor(cv)"

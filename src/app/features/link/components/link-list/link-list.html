@@ -1,0 +1,59 @@
+<button
+  type="button"
+  [disabled]="editingLink() !== null"
+  (click)="createRequested.emit()"
+>
+  {{ 'global.actions.add' | transloco }}
+</button>
+
+@if (creatingLink()) {
+  @if (editingLink(); as draft) {
+    <section>
+      <app-link-edit
+        [value]="draft"
+        (valueChange)="draftChange.emit($event)"
+      ></app-link-edit>
+      <button type="button" [disabled]="!canSave(draft)" (click)="saveRequested.emit(draft)">
+        {{ 'global.actions.save' | transloco }}
+      </button>
+      <button type="button" (click)="cancelRequested.emit()">
+        {{ 'global.actions.cancel' | transloco }}
+      </button>
+    </section>
+  }
+}
+
+@for (link of links(); track link.id) {
+  <section>
+    @if (editingLink()?.id === link.id) {
+      @if (editingLink(); as draft) {
+        <app-link-edit
+          [value]="draft"
+          (valueChange)="draftChange.emit($event)"
+        ></app-link-edit>
+        <button type="button" [disabled]="!canSave(draft)" (click)="saveRequested.emit(draft)">
+          {{ 'global.actions.save' | transloco }}
+        </button>
+        <button type="button" (click)="cancelRequested.emit()">
+          {{ 'global.actions.cancel' | transloco }}
+        </button>
+      }
+    } @else {
+      <app-link-display [item]="link"></app-link-display>
+      <button
+        type="button"
+        [disabled]="editingLink() !== null"
+        (click)="editRequested.emit(link)"
+      >
+        {{ 'global.actions.edit' | transloco }}
+      </button>
+      <button
+        type="button"
+        [disabled]="editingLink() !== null"
+        (click)="deleteRequested.emit(link.id)"
+      >
+        {{ 'global.actions.remove' | transloco }}
+      </button>
+    }
+  </section>
+}

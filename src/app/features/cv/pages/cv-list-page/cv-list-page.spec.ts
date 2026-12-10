@@ -4,6 +4,8 @@ import { ContactRepository } from '../../../contact/services/contact-repository'
 import { Contact } from '../../../contact/types';
 import { SummaryRepository } from '../../../summary/services/summary-repository';
 import { Summary } from '../../../summary/types';
+import { LinkRepository } from '../../../link/services/link-repository';
+import { Link } from '../../../link/types';
 import { CompanyRepository } from '../../../company/services/company-repository';
 import { CertificateAndPermitRepository } from '../../../certificates-and-permits/services/certificate-and-permit-repository';
 import { DistinctionRepository } from '../../../distinction/services/distinction-repository';
@@ -46,6 +48,10 @@ describe('CvListPage', () => {
     { id: 'summary-1', text: 'Experienced software developer.' },
     { id: 'summary-2', text: 'A second professional profile.' },
   ];
+  const links: Link[] = [
+    { id: 'link-1', link: 'https://example.com' },
+    { id: 'link-2', link: 'https://example.org' },
+  ];
   const cvRepository = {
     getAll: () => storedCvs,
     create: (cv: Omit<Cv, 'id'>) => {
@@ -67,6 +73,7 @@ describe('CvListPage', () => {
         { provide: CvRepository, useValue: cvRepository },
         { provide: ContactRepository, useValue: { get: () => contact } },
         { provide: SummaryRepository, useValue: { getAll: () => summaries } },
+        { provide: LinkRepository, useValue: { getAll: () => links } },
         { provide: JobRepository, useValue: { getAll: () => jobs } },
         { provide: CompanyRepository, useValue: { getAll: () => [] } },
         { provide: EducationRepository, useValue: { getAll: () => [] } },
@@ -86,6 +93,7 @@ describe('CvListPage', () => {
       id: '',
       name: 'Frontend',
       summaryIds: ['summary-1'],
+      linkIds: ['link-1'],
       jobIds: ['job-1'],
       educationIds: [],
       certificateAndPermitIds: [],
@@ -96,6 +104,7 @@ describe('CvListPage', () => {
       id: 'cv-1',
       name: 'Frontend',
       summaryIds: ['summary-1'],
+      linkIds: ['link-1'],
       jobIds: ['job-1'],
       educationIds: [],
       certificateAndPermitIds: [],
@@ -110,6 +119,7 @@ describe('CvListPage', () => {
       id: 'cv-existing',
       name: 'Frontend',
       summaryIds: [],
+      linkIds: [],
       jobIds: ['job-1'],
       educationIds: [],
       certificateAndPermitIds: [],
@@ -130,6 +140,7 @@ describe('CvListPage', () => {
       id: 'cv-contact',
       name: 'Frontend',
       summaryIds: [],
+      linkIds: [],
       jobIds: [],
       educationIds: [],
       certificateAndPermitIds: [],
@@ -152,6 +163,7 @@ describe('CvListPage', () => {
       id: 'cv-summary',
       name: 'Frontend',
       summaryIds: ['summary-1', 'summary-2'],
+      linkIds: [],
       jobIds: [],
       educationIds: [],
       certificateAndPermitIds: [],
@@ -164,5 +176,25 @@ describe('CvListPage', () => {
     expect(summaries.length).toBe(2);
     expect(fixture.nativeElement.textContent).toContain('Experienced software developer.');
     expect(fixture.nativeElement.textContent).toContain('A second professional profile.');
+  });
+
+  it('renders the selected links in the CV', () => {
+    const cv: Cv = {
+      id: 'cv-links',
+      name: 'Frontend',
+      summaryIds: [],
+      linkIds: ['link-1', 'link-2'],
+      jobIds: [],
+      educationIds: [],
+      certificateAndPermitIds: [],
+      distinctionIds: [],
+    };
+    component.cvs.set([cv]);
+    fixture.detectChanges();
+
+    const displayedLinks = fixture.nativeElement.querySelectorAll('app-link-display a');
+    expect(displayedLinks.length).toBe(2);
+    expect(displayedLinks[0].getAttribute('href')).toBe('https://example.com');
+    expect(displayedLinks[1].getAttribute('href')).toBe('https://example.org');
   });
 });

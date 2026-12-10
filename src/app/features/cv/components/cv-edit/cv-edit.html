@@ -22,6 +22,24 @@
 </fieldset>
 
 <fieldset>
+  <legend>{{ 'features.cv.fields.links' | transloco }}</legend>
+  @if (links().length === 0) {
+    <p>{{ 'features.cv.fields.noLinks' | transloco }}</p>
+  } @else {
+    @for (link of links(); track link.id) {
+      <label>
+        <input
+          type="checkbox"
+          [checked]="isLinkSelected(link.id)"
+          (change)="toggleLink(link.id, $event)"
+        />
+        <span [title]="link.link">{{ linkPreview(link) }}</span>
+      </label>
+    }
+  }
+</fieldset>
+
+<fieldset>
   <legend>{{ 'features.cv.fields.jobs' | transloco }}</legend>
   @if (jobs().length === 0) {
     <p>{{ 'features.cv.fields.noJobs' | transloco }}</p>

@@ -13,6 +13,14 @@
         }
       </section>
       }
+      @if (links().length > 0) {
+      <section>
+        <h3>{{ 'features.link.title' | transloco }}</h3>
+        @for (link of links(); track link.id) {
+        <app-link-display [item]="link"></app-link-display>
+        }
+      </section>
+      }
       @if (jobs().length === 0) {
       <p>{{ 'features.cv.fields.noSelectedJobs' | transloco }}</p>
       } @else {

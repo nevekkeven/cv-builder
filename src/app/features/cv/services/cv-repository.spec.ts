@@ -14,6 +14,7 @@ describe('CvRepository', () => {
     const created = repository.create({
       name: 'Frontend Developer',
       summaryIds: ['summary-1'],
+      linkIds: ['link-1'],
       jobIds: ['job-1'],
       educationIds: ['education-1'],
       certificateAndPermitIds: ['certificate-1'],
@@ -39,6 +40,7 @@ describe('CvRepository', () => {
       id: 'existing',
       name: 'Legacy CV',
       summaryIds: [],
+      linkIds: [],
       jobIds: ['job-1'],
       educationIds: [],
       certificateAndPermitIds: [],
@@ -51,6 +53,7 @@ describe('CvRepository', () => {
       id: 'missing',
       name: 'Frontend Developer',
       summaryIds: [],
+      linkIds: [],
       jobIds: [],
       educationIds: [],
       certificateAndPermitIds: [],

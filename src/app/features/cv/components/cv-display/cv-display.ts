@@ -13,6 +13,8 @@ import { ContactDisplay } from '../../../contact/components/contact-display/cont
 import { Contact } from '../../../contact/types';
 import { SummaryDisplay } from '../../../summary/components/summary-display/summary-display';
 import { Summary } from '../../../summary/types';
+import { LinkDisplay } from '../../../link/components/link-display/link-display';
+import { Link } from '../../../link/types';
 import { Cv } from '../../types';
 import { NgxPrintDirective } from 'ngx-print';
 
@@ -20,6 +22,7 @@ import { NgxPrintDirective } from 'ngx-print';
   imports: [
     ContactDisplay,
     SummaryDisplay,
+    LinkDisplay,
     JobDisplay,
     EducationDisplay,
     CertificateAndPermitDisplay,
@@ -35,6 +38,7 @@ export class CvDisplay {
   cv = input.required<Cv>();
   contact = input<Contact | null>(null);
   summaries = input<Summary[]>([]);
+  links = input<Link[]>([]);
   jobs = input.required<Job[]>();
   companies = input.required<Company[]>();
   educations = input.required<Education[]>();

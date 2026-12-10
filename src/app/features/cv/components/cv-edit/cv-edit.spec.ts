@@ -17,6 +17,10 @@ describe('CvEdit', () => {
       { id: 'summary-1', text: 'A long professional summary' },
       { id: 'summary-2', text: 'A second summary' },
     ]);
+    fixture.componentRef.setInput('links', [
+      { id: 'link-1', link: 'https://example.com' },
+      { id: 'link-2', link: 'https://example.org' },
+    ]);
     fixture.componentRef.setInput('jobs', [
       {
         id: 'job-1',
@@ -72,5 +76,14 @@ describe('CvEdit', () => {
     component.toggleSummary('summary-2', event);
 
     expect(component.value().summaryIds).toEqual(['summary-1', 'summary-2']);
+  });
+
+  it('updates selected link IDs', () => {
+    const event = { currentTarget: { checked: true } } as unknown as Event;
+
+    component.toggleLink('link-1', event);
+    component.toggleLink('link-2', event);
+
+    expect(component.value().linkIds).toEqual(['link-1', 'link-2']);
   });
 });

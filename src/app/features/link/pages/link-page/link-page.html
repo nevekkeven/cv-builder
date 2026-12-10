@@ -1,0 +1,12 @@
+<h1>{{ 'features.link.title' | transloco }}</h1>
+<app-link-list
+  [links]="links()"
+  [editingLink]="editingLink()"
+  [creatingLink]="creatingLink()"
+  (createRequested)="startCreating()"
+  (editRequested)="startEditing($event)"
+  (draftChange)="editingLink.set($event)"
+  (saveRequested)="saveLink($event)"
+  (cancelRequested)="cancelEditing()"
+  (deleteRequested)="deleteLink($event)"
+></app-link-list>
