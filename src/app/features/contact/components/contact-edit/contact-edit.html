@@ -1,0 +1,20 @@
+<app-text-input
+  [label]="'features.contact.fields.firstName' | transloco"
+  [formField]="contactForm.firstName"
+></app-text-input>
+<app-text-input
+  [label]="'features.contact.fields.lastName' | transloco"
+  [formField]="contactForm.lastName"
+></app-text-input>
+<fieldset>
+  <legend>{{ 'features.contact.fields.address' | transloco }}</legend>
+  <app-address-edit [formField]="contactForm.address"></app-address-edit>
+</fieldset>
+<app-text-input
+  [label]="'features.contact.fields.phone' | transloco"
+  [formField]="contactForm.phone"
+></app-text-input>
+<app-text-input
+  [label]="'features.contact.fields.email' | transloco"
+  [formField]="contactForm.email"
+></app-text-input>

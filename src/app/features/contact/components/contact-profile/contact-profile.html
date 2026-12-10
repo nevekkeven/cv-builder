@@ -1,0 +1,23 @@
+@if (editingContact(); as draft) {
+  <section>
+    <app-contact-edit
+      [value]="draft"
+      (valueChange)="draftChange.emit($event)"
+    ></app-contact-edit>
+    <button type="button" (click)="saveRequested.emit(draft)">
+      {{ 'global.actions.save' | transloco }}
+    </button>
+    @if (contact()) {
+      <button type="button" (click)="cancelRequested.emit()">
+        {{ 'global.actions.cancel' | transloco }}
+      </button>
+    }
+  </section>
+} @else if (contact(); as savedContact) {
+  <section>
+    <app-contact-display [contact]="savedContact"></app-contact-display>
+    <button type="button" (click)="editRequested.emit()">
+      {{ 'global.actions.edit' | transloco }}
+    </button>
+  </section>
+}

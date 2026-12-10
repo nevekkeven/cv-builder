@@ -1,0 +1,8 @@
+<app-contact-profile
+  [contact]="contact()"
+  [editingContact]="editingContact()"
+  (editRequested)="startEditing()"
+  (draftChange)="editingContact.set($event)"
+  (saveRequested)="saveContact($event)"
+  (cancelRequested)="cancelEditing()"
+></app-contact-profile>

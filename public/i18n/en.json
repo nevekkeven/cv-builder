@@ -14,6 +14,7 @@
             "links": {
                 "home": "Home",
                 "company": "Company",
+                "contact": "Contact",
                 "job": "Jobs",
                 "cv": "CVs",
                 "certificatesAndPermits": "Certificates and permits",
@@ -47,6 +48,15 @@
             "fields": {
                 "name": "Company name",
                 "address": "Address"
+            }
+        },
+        "contact": {
+            "fields": {
+                "firstName": "First name",
+                "lastName": "Last name",
+                "address": "Address",
+                "phone": "Phone number",
+                "email": "Email"
             }
         },
         "cv": {
