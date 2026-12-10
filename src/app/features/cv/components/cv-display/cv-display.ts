@@ -10,6 +10,7 @@ import { Education } from '../../../education/types';
 import { JobDisplay } from '../../../job/components/job-display/job-display';
 import { Job } from '../../../job/types';
 import { Cv } from '../../types';
+import { NgxPrintDirective } from 'ngx-print';
 
 @Component({
   imports: [
@@ -18,8 +19,10 @@ import { Cv } from '../../types';
     CertificateAndPermitDisplay,
     DistinctionDisplay,
     TranslocoPipe,
+    NgxPrintDirective
   ],
   selector: 'app-cv-display',
+  styleUrl: './cv-display.scss',
   templateUrl: './cv-display.html',
 })
 export class CvDisplay {
@@ -32,5 +35,9 @@ export class CvDisplay {
 
   companyFor(job: Job): Company | null {
     return this.companies().find((company) => company.id === job.companyId) ?? null;
+  }
+
+  downloadPdf(): void {
+    window.print();
   }
 }
