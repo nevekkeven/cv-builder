@@ -62,6 +62,9 @@
                 "noCertificatesAndPermits": "Aucune attestation ni aucun permis disponible.",
                 "distinctions": "Distinctions",
                 "noDistinctions": "Aucune distinction disponible."
+            },
+            "actions": {
+                "downloadPdf": "Télécharger en PDF"
             }
         },
         "certificatesAndPermits": {
