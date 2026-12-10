@@ -127,8 +127,9 @@ describe('CvListPage', () => {
     component.cvs.set([cv]);
     fixture.detectChanges();
 
-    const headings = Array.from(fixture.nativeElement.querySelectorAll('h2')).map(
-      (heading: Element) => heading.textContent.trim(),
+    const headings = Array.from(
+      fixture.nativeElement.querySelectorAll('h2') as NodeListOf<HTMLHeadingElement>,
+      (heading) => heading.textContent?.trim() ?? '',
     );
 
     expect(headings[0]).toBe('Ada Lovelace');
