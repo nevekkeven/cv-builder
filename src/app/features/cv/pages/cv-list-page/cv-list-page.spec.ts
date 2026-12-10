@@ -1,5 +1,7 @@
 import { ComponentFixture, TestBed } from '@angular/core/testing';
 import { TranslocoTestingModule } from '@jsverse/transloco';
+import { ContactRepository } from '../../../contact/services/contact-repository';
+import { Contact } from '../../../contact/types';
 import { CompanyRepository } from '../../../company/services/company-repository';
 import { CertificateAndPermitRepository } from '../../../certificates-and-permits/services/certificate-and-permit-repository';
 import { DistinctionRepository } from '../../../distinction/services/distinction-repository';
@@ -26,6 +28,18 @@ describe('CvListPage', () => {
       technologies: [],
     },
   ];
+  const contact: Contact = {
+    firstName: 'Ada',
+    lastName: 'Lovelace',
+    address: {
+      street: '1 Main Street',
+      city: 'London',
+      zipCode: 'SW1A 1AA',
+      country: 'United Kingdom',
+    },
+    phone: '123456789',
+    email: 'ada@example.com',
+  };
   const cvRepository = {
     getAll: () => storedCvs,
     create: (cv: Omit<Cv, 'id'>) => {
@@ -45,6 +59,7 @@ describe('CvListPage', () => {
       imports: [CvListPage, TranslocoTestingModule.forRoot({ langs: { en: {} } })],
       providers: [
         { provide: CvRepository, useValue: cvRepository },
+        { provide: ContactRepository, useValue: { get: () => contact } },
         { provide: JobRepository, useValue: { getAll: () => jobs } },
         { provide: CompanyRepository, useValue: { getAll: () => [] } },
         { provide: EducationRepository, useValue: { getAll: () => [] } },
@@ -98,5 +113,25 @@ describe('CvListPage', () => {
     expect(component.cvs()).toEqual([
       { ...cv, name: 'Frontend and backend', jobIds: ['job-1'] },
     ]);
+  });
+
+  it('displays the contact before the CV title', () => {
+    const cv: Cv = {
+      id: 'cv-contact',
+      name: 'Frontend',
+      jobIds: [],
+      educationIds: [],
+      certificateAndPermitIds: [],
+      distinctionIds: [],
+    };
+    component.cvs.set([cv]);
+    fixture.detectChanges();
+
+    const headings = Array.from(fixture.nativeElement.querySelectorAll('h2')).map(
+      (heading: Element) => heading.textContent.trim(),
+    );
+
+    expect(headings[0]).toBe('Ada Lovelace');
+    expect(headings[1]).toBe('Frontend');
   });
 });

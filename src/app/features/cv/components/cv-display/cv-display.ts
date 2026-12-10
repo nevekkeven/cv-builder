@@ -9,11 +9,14 @@ import { EducationDisplay } from '../../../education/components/education-displa
 import { Education } from '../../../education/types';
 import { JobDisplay } from '../../../job/components/job-display/job-display';
 import { Job } from '../../../job/types';
+import { ContactDisplay } from '../../../contact/components/contact-display/contact-display';
+import { Contact } from '../../../contact/types';
 import { Cv } from '../../types';
 import { NgxPrintDirective } from 'ngx-print';
 
 @Component({
   imports: [
+    ContactDisplay,
     JobDisplay,
     EducationDisplay,
     CertificateAndPermitDisplay,
@@ -27,6 +30,7 @@ import { NgxPrintDirective } from 'ngx-print';
 })
 export class CvDisplay {
   cv = input.required<Cv>();
+  contact = input<Contact | null>(null);
   jobs = input.required<Job[]>();
   companies = input.required<Company[]>();
   educations = input.required<Education[]>();

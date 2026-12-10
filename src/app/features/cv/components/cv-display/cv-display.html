@@ -1,6 +1,9 @@
 <div class="container" >
   <div class="page" id="page">
     <article>
+      @if (contact(); as contact) {
+      <app-contact-display [contact]="contact"></app-contact-display>
+      }
       <h2>{{ cv().name }}</h2>
       @if (jobs().length === 0) {
       <p>{{ 'features.cv.fields.noSelectedJobs' | transloco }}</p>

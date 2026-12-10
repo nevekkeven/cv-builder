@@ -1,5 +1,7 @@
 import { Component, inject, signal } from '@angular/core';
 import { TranslocoPipe } from '@jsverse/transloco';
+import { ContactRepository } from '../../../contact/services/contact-repository';
+import { Contact } from '../../../contact/types';
 import { CompanyRepository } from '../../../company/services/company-repository';
 import { Company } from '../../../company/types';
 import { CertificateAndPermitRepository } from '../../../certificates-and-permits/services/certificate-and-permit-repository';
@@ -22,6 +24,7 @@ import { Cv } from '../../types';
 })
 export class CvListPage {
   private readonly cvRepository = inject(CvRepository);
+  private readonly contactRepository = inject(ContactRepository);
   private readonly jobRepository = inject(JobRepository);
   private readonly companyRepository = inject(CompanyRepository);
   private readonly educationRepository = inject(EducationRepository);
@@ -29,6 +32,7 @@ export class CvListPage {
   private readonly distinctionRepository = inject(DistinctionRepository);
 
   cvs = signal(this.cvRepository.getAll());
+  contact = signal<Contact | null>(this.contactRepository.get());
   jobs = signal(this.jobRepository.getAll());
   companies = signal(this.companyRepository.getAll());
   educations = signal(this.educationRepository.getAll());
