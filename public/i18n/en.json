@@ -15,6 +15,7 @@
                 "home": "Home",
                 "company": "Company",
                 "contact": "Contact",
+                "summary": "Summary",
                 "job": "Jobs",
                 "cv": "CVs",
                 "certificatesAndPermits": "Certificates and permits",
@@ -63,6 +64,8 @@
             "title": "My CVs",
             "fields": {
                 "name": "CV name",
+                "summaries": "Summary",
+                "noSummaries": "No summaries available.",
                 "jobs": "Work experience",
                 "noJobs": "No jobs available.",
                 "noSelectedJobs": "No jobs selected.",
@@ -89,6 +92,12 @@
             "fields": {
                 "name": "Name",
                 "date": "Date"
+            }
+        },
+        "summary": {
+            "title": "Summary",
+            "fields": {
+                "text": "Summary text"
             }
         },
         "education": {

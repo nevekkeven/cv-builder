@@ -13,6 +13,10 @@ describe('CvEdit', () => {
 
     fixture = TestBed.createComponent(CvEdit);
     component = fixture.componentInstance;
+    fixture.componentRef.setInput('summaries', [
+      { id: 'summary-1', text: 'A long professional summary' },
+      { id: 'summary-2', text: 'A second summary' },
+    ]);
     fixture.componentRef.setInput('jobs', [
       {
         id: 'job-1',
@@ -52,5 +56,14 @@ describe('CvEdit', () => {
     expect(component.value().educationIds).toEqual(['education-1']);
     expect(component.value().certificateAndPermitIds).toEqual(['certificate-1']);
     expect(component.value().distinctionIds).toEqual(['distinction-1']);
+  });
+
+  it('updates selected summary IDs', () => {
+    const event = { currentTarget: { checked: true } } as unknown as Event;
+
+    component.toggleSummary('summary-1', event);
+    component.toggleSummary('summary-2', event);
+
+    expect(component.value().summaryIds).toEqual(['summary-1', 'summary-2']);
   });
 });

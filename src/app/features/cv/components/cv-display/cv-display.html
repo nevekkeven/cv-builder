@@ -5,6 +5,14 @@
       <app-contact-display [contact]="contact"></app-contact-display>
       }
       <h2>{{ cv().name }}</h2>
+      @if (summaries().length > 0) {
+      <section>
+        <h3>{{ 'features.summary.title' | transloco }}</h3>
+        @for (summary of summaries(); track summary.id) {
+        <app-summary-display [summary]="summary"></app-summary-display>
+        }
+      </section>
+      }
       @if (jobs().length === 0) {
       <p>{{ 'features.cv.fields.noSelectedJobs' | transloco }}</p>
       } @else {

@@ -1,0 +1,59 @@
+<button
+  type="button"
+  [disabled]="editingSummary() !== null"
+  (click)="createRequested.emit()"
+>
+  {{ 'global.actions.add' | transloco }}
+</button>
+
+@if (creatingSummary()) {
+  @if (editingSummary(); as draft) {
+    <section>
+      <app-summary-edit
+        [value]="draft"
+        (valueChange)="draftChange.emit($event)"
+      ></app-summary-edit>
+      <button type="button" [disabled]="!canSave(draft)" (click)="saveRequested.emit(draft)">
+        {{ 'global.actions.save' | transloco }}
+      </button>
+      <button type="button" (click)="cancelRequested.emit()">
+        {{ 'global.actions.cancel' | transloco }}
+      </button>
+    </section>
+  }
+}
+
+@for (summary of summaries(); track summary.id) {
+  <section>
+    @if (editingSummary()?.id === summary.id) {
+      @if (editingSummary(); as draft) {
+        <app-summary-edit
+          [value]="draft"
+          (valueChange)="draftChange.emit($event)"
+        ></app-summary-edit>
+        <button type="button" [disabled]="!canSave(draft)" (click)="saveRequested.emit(draft)">
+          {{ 'global.actions.save' | transloco }}
+        </button>
+        <button type="button" (click)="cancelRequested.emit()">
+          {{ 'global.actions.cancel' | transloco }}
+        </button>
+      }
+    } @else {
+      <app-summary-display [summary]="summary"></app-summary-display>
+      <button
+        type="button"
+        [disabled]="editingSummary() !== null"
+        (click)="editRequested.emit(summary)"
+      >
+        {{ 'global.actions.edit' | transloco }}
+      </button>
+      <button
+        type="button"
+        [disabled]="editingSummary() !== null"
+        (click)="deleteRequested.emit(summary.id)"
+      >
+        {{ 'global.actions.remove' | transloco }}
+      </button>
+    }
+  </section>
+}

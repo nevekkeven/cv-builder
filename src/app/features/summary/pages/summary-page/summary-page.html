@@ -1,0 +1,12 @@
+<h1>{{ 'features.summary.title' | transloco }}</h1>
+<app-summary-list
+  [summaries]="summaries()"
+  [editingSummary]="editingSummary()"
+  [creatingSummary]="creatingSummary()"
+  (createRequested)="startCreating()"
+  (editRequested)="startEditing($event)"
+  (draftChange)="editingSummary.set($event)"
+  (saveRequested)="saveSummary($event)"
+  (cancelRequested)="cancelEditing()"
+  (deleteRequested)="deleteSummary($event)"
+></app-summary-list>

@@ -13,6 +13,7 @@
     <section>
       <app-cv-edit
         [value]="cv"
+        [summaries]="summaries()"
         [jobs]="jobs()"
         [educations]="educations()"
         [certificatesAndPermits]="certificatesAndPermits()"
@@ -35,6 +36,7 @@
       @if (editingCv(); as draft) {
         <app-cv-edit
           [value]="draft"
+          [summaries]="summaries()"
           [jobs]="jobs()"
           [educations]="educations()"
           [certificatesAndPermits]="certificatesAndPermits()"
@@ -52,6 +54,7 @@
       <app-cv-display
         [cv]="cv"
         [contact]="contact()"
+        [summaries]="summariesFor(cv)"
         [jobs]="jobsFor(cv)"
         [companies]="companies()"
         [educations]="educationsFor(cv)"

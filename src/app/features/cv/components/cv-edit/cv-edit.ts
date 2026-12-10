@@ -2,6 +2,7 @@ import { Component, input, model } from '@angular/core';
 import { form, FormField, FormValueControl, readonly, required } from '@angular/forms/signals';
 import { TranslocoPipe } from '@jsverse/transloco';
 import { TextInput } from '../../../../common/components/input/input';
+import { Summary } from '../../../summary/types';
 import { CertificateAndPermit } from '../../../certificates-and-permits/types';
 import { Distinction } from '../../../distinction/types';
 import { Education } from '../../../education/types';
@@ -14,6 +15,7 @@ import { Cv } from '../../types';
   templateUrl: './cv-edit.html',
 })
 export class CvEdit implements FormValueControl<Cv> {
+  summaries = input.required<Summary[]>();
   jobs = input.required<Job[]>();
   educations = input.required<Education[]>();
   certificatesAndPermits = input.required<CertificateAndPermit[]>();
@@ -22,6 +24,7 @@ export class CvEdit implements FormValueControl<Cv> {
   value = model<Cv>({
     id: '',
     name: '',
+    summaryIds: [],
     jobIds: [],
     educationIds: [],
     certificateAndPermitIds: [],
@@ -32,6 +35,25 @@ export class CvEdit implements FormValueControl<Cv> {
     readonly(path.id);
     required(path.name);
   });
+
+  isSummarySelected(summaryId: string): boolean {
+    return this.value().summaryIds.includes(summaryId);
+  }
+
+  toggleSummary(summaryId: string, event: Event): void {
+    const selected = (event.currentTarget as HTMLInputElement).checked;
+    this.value.update((cv) => ({
+      ...cv,
+      summaryIds: selected
+        ? [...new Set([...cv.summaryIds, summaryId])]
+        : cv.summaryIds.filter((id) => id !== summaryId),
+    }));
+  }
+
+  summaryPreview(summary: Summary): string {
+    const text = summary.text.replace(/\s+/g, ' ').trim();
+    return text.length > 100 ? `${text.slice(0, 100)}...` : text;
+  }
 
   isJobSelected(jobId: string): boolean {
     return this.value().jobIds.includes(jobId);

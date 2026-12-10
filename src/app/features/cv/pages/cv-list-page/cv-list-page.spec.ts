@@ -2,6 +2,8 @@ import { ComponentFixture, TestBed } from '@angular/core/testing';
 import { TranslocoTestingModule } from '@jsverse/transloco';
 import { ContactRepository } from '../../../contact/services/contact-repository';
 import { Contact } from '../../../contact/types';
+import { SummaryRepository } from '../../../summary/services/summary-repository';
+import { Summary } from '../../../summary/types';
 import { CompanyRepository } from '../../../company/services/company-repository';
 import { CertificateAndPermitRepository } from '../../../certificates-and-permits/services/certificate-and-permit-repository';
 import { DistinctionRepository } from '../../../distinction/services/distinction-repository';
@@ -40,6 +42,10 @@ describe('CvListPage', () => {
     phone: '123456789',
     email: 'ada@example.com',
   };
+  const summaries: Summary[] = [
+    { id: 'summary-1', text: 'Experienced software developer.' },
+    { id: 'summary-2', text: 'A second professional profile.' },
+  ];
   const cvRepository = {
     getAll: () => storedCvs,
     create: (cv: Omit<Cv, 'id'>) => {
@@ -60,6 +66,7 @@ describe('CvListPage', () => {
       providers: [
         { provide: CvRepository, useValue: cvRepository },
         { provide: ContactRepository, useValue: { get: () => contact } },
+        { provide: SummaryRepository, useValue: { getAll: () => summaries } },
         { provide: JobRepository, useValue: { getAll: () => jobs } },
         { provide: CompanyRepository, useValue: { getAll: () => [] } },
         { provide: EducationRepository, useValue: { getAll: () => [] } },
@@ -78,6 +85,7 @@ describe('CvListPage', () => {
     component.saveCv({
       id: '',
       name: 'Frontend',
+      summaryIds: ['summary-1'],
       jobIds: ['job-1'],
       educationIds: [],
       certificateAndPermitIds: [],
@@ -87,6 +95,7 @@ describe('CvListPage', () => {
     expect(component.cvs()).toEqual([{
       id: 'cv-1',
       name: 'Frontend',
+      summaryIds: ['summary-1'],
       jobIds: ['job-1'],
       educationIds: [],
       certificateAndPermitIds: [],
@@ -100,6 +109,7 @@ describe('CvListPage', () => {
     const cv: Cv = {
       id: 'cv-existing',
       name: 'Frontend',
+      summaryIds: [],
       jobIds: ['job-1'],
       educationIds: [],
       certificateAndPermitIds: [],
@@ -119,6 +129,7 @@ describe('CvListPage', () => {
     const cv: Cv = {
       id: 'cv-contact',
       name: 'Frontend',
+      summaryIds: [],
       jobIds: [],
       educationIds: [],
       certificateAndPermitIds: [],
@@ -134,5 +145,24 @@ describe('CvListPage', () => {
 
     expect(headings[0]).toBe('Ada Lovelace');
     expect(headings[1]).toBe('Frontend');
+  });
+
+  it('renders the selected summaries in the CV', () => {
+    const cv: Cv = {
+      id: 'cv-summary',
+      name: 'Frontend',
+      summaryIds: ['summary-1', 'summary-2'],
+      jobIds: [],
+      educationIds: [],
+      certificateAndPermitIds: [],
+      distinctionIds: [],
+    };
+    component.cvs.set([cv]);
+    fixture.detectChanges();
+
+    const summaries = fixture.nativeElement.querySelectorAll('app-summary-display');
+    expect(summaries.length).toBe(2);
+    expect(fixture.nativeElement.textContent).toContain('Experienced software developer.');
+    expect(fixture.nativeElement.textContent).toContain('A second professional profile.');
   });
 });

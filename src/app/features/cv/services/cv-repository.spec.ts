@@ -13,6 +13,7 @@ describe('CvRepository', () => {
   it('creates, reads, and updates CVs', () => {
     const created = repository.create({
       name: 'Frontend Developer',
+      summaryIds: ['summary-1'],
       jobIds: ['job-1'],
       educationIds: ['education-1'],
       certificateAndPermitIds: ['certificate-1'],
@@ -37,6 +38,7 @@ describe('CvRepository', () => {
     expect(repository.getAll()).toEqual([{
       id: 'existing',
       name: 'Legacy CV',
+      summaryIds: [],
       jobIds: ['job-1'],
       educationIds: [],
       certificateAndPermitIds: [],
@@ -48,6 +50,7 @@ describe('CvRepository', () => {
     expect(() => repository.update('missing', {
       id: 'missing',
       name: 'Frontend Developer',
+      summaryIds: [],
       jobIds: [],
       educationIds: [],
       certificateAndPermitIds: [],

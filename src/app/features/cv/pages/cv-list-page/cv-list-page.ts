@@ -2,6 +2,8 @@ import { Component, inject, signal } from '@angular/core';
 import { TranslocoPipe } from '@jsverse/transloco';
 import { ContactRepository } from '../../../contact/services/contact-repository';
 import { Contact } from '../../../contact/types';
+import { SummaryRepository } from '../../../summary/services/summary-repository';
+import { Summary } from '../../../summary/types';
 import { CompanyRepository } from '../../../company/services/company-repository';
 import { Company } from '../../../company/types';
 import { CertificateAndPermitRepository } from '../../../certificates-and-permits/services/certificate-and-permit-repository';
@@ -25,6 +27,7 @@ import { Cv } from '../../types';
 export class CvListPage {
   private readonly cvRepository = inject(CvRepository);
   private readonly contactRepository = inject(ContactRepository);
+  private readonly summaryRepository = inject(SummaryRepository);
   private readonly jobRepository = inject(JobRepository);
   private readonly companyRepository = inject(CompanyRepository);
   private readonly educationRepository = inject(EducationRepository);
@@ -33,6 +36,7 @@ export class CvListPage {
 
   cvs = signal(this.cvRepository.getAll());
   contact = signal<Contact | null>(this.contactRepository.get());
+  summaries = signal(this.summaryRepository.getAll());
   jobs = signal(this.jobRepository.getAll());
   companies = signal(this.companyRepository.getAll());
   educations = signal(this.educationRepository.getAll());
@@ -46,6 +50,7 @@ export class CvListPage {
     this.editingCv.set({
       id: '',
       name: '',
+      summaryIds: [],
       jobIds: [],
       educationIds: [],
       certificateAndPermitIds: [],
@@ -57,6 +62,7 @@ export class CvListPage {
     this.creatingCv.set(false);
     this.editingCv.set({
       ...cv,
+      summaryIds: [...(cv.summaryIds ?? [])],
       jobIds: [...cv.jobIds],
       educationIds: [...cv.educationIds],
       certificateAndPermitIds: [...cv.certificateAndPermitIds],
@@ -70,6 +76,7 @@ export class CvListPage {
     }
 
     const availableJobIds = new Set(this.jobs().map((job) => job.id));
+    const availableSummaryIds = new Set(this.summaries().map((summary) => summary.id));
     const availableEducationIds = new Set(this.educations().map((education) => education.id));
     const availableCertificateAndPermitIds = new Set(
       this.certificatesAndPermits().map((item) => item.id),
@@ -78,6 +85,7 @@ export class CvListPage {
     const savedCv = {
       ...cv,
       name: cv.name.trim(),
+      summaryIds: (cv.summaryIds ?? []).filter((id) => availableSummaryIds.has(id)),
       jobIds: cv.jobIds.filter((jobId) => availableJobIds.has(jobId)),
       educationIds: cv.educationIds.filter((id) => availableEducationIds.has(id)),
       certificateAndPermitIds: cv.certificateAndPermitIds.filter((id) =>
@@ -89,6 +97,7 @@ export class CvListPage {
     if (this.creatingCv()) {
       this.cvRepository.create({
         name: savedCv.name,
+        summaryIds: savedCv.summaryIds,
         jobIds: savedCv.jobIds,
         educationIds: savedCv.educationIds,
         certificateAndPermitIds: savedCv.certificateAndPermitIds,
@@ -113,6 +122,13 @@ export class CvListPage {
     return cv.jobIds
       .map((jobId) => jobsById.get(jobId))
       .filter((job): job is Job => job !== undefined);
+  }
+
+  summariesFor(cv: Cv): Summary[] {
+    const summariesById = new Map(this.summaries().map((summary) => [summary.id, summary]));
+    return (cv.summaryIds ?? [])
+      .map((id) => summariesById.get(id))
+      .filter((summary): summary is Summary => summary !== undefined);
   }
 
   educationsFor(cv: Cv): Education[] {
