@@ -14,8 +14,8 @@ describe('DistinctionList', () => {
     fixture = TestBed.createComponent(DistinctionList);
     component = fixture.componentInstance;
     fixture.componentRef.setInput('distinctions', [
-      { id: 'distinction-1', name: 'Award', date: '2025-03-15' },
-      { id: 'distinction-2', name: 'Honor', date: '2026-01-01' },
+      { id: 'distinction-1', name: { en: 'Award', fr: 'Prix' }, date: '2025-03-15' },
+      { id: 'distinction-2', name: { en: 'Honor', fr: 'Distinction' }, date: '2026-01-01' },
     ]);
     await fixture.whenStable();
   });

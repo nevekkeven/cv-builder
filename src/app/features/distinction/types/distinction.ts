@@ -1,5 +1,7 @@
+import type { Translatable } from '../../../common/types';
+
 export interface Distinction {
   id: string;
-  name: string;
+  name: Translatable;
   date: string;
 }

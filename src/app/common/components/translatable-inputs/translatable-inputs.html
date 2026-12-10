@@ -1,0 +1,7 @@
+@for (lang of langs(); track lang) {
+  <app-text-input
+    [label]="languageName(lang)"
+    [value]="value()[lang] ?? ''"
+    (valueChange)="updateTranslation(lang, $event)"
+  ></app-text-input>
+}

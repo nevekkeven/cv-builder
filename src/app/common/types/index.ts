@@ -1,1 +1,1 @@
-export type { Translatable } from './translatable';
+export type { Translatable, TranslatableLanguage } from './translatable';

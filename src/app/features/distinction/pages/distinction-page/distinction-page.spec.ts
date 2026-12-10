@@ -41,19 +41,26 @@ describe('DistinctionPage', () => {
 
   it('creates and updates a distinction', () => {
     component.startCreating();
-    component.saveDistinction({ id: '', name: 'Award', date: '2025-03-15' });
+    component.saveDistinction({ id: '', name: { en: 'Award', fr: 'Prix' }, date: '2025-03-15' });
     expect(component.distinctions()).toEqual([
-      { id: 'distinction-new', name: 'Award', date: '2025-03-15' },
+      { id: 'distinction-new', name: { en: 'Award', fr: 'Prix' }, date: '2025-03-15' },
     ]);
 
     component.startEditing(component.distinctions()[0]);
-    component.saveDistinction({ ...component.editingDistinction()!, name: 'Updated award' });
+    component.saveDistinction({
+      ...component.editingDistinction()!,
+      name: { en: 'Updated award', fr: 'Prix modifié' },
+    });
 
-    expect(component.distinctions()[0].name).toBe('Updated award');
+    expect(component.distinctions()[0].name).toEqual({ en: 'Updated award', fr: 'Prix modifié' });
   });
 
   it('deletes a distinction', () => {
-    storedDistinctions.push({ id: 'distinction-1', name: 'Award', date: '2025-03-15' });
+    storedDistinctions.push({
+      id: 'distinction-1',
+      name: { en: 'Award' },
+      date: '2025-03-15',
+    });
     component.distinctions.set([...storedDistinctions]);
 
     component.deleteDistinction('distinction-1');

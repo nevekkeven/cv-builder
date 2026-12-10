@@ -18,18 +18,22 @@ export class DistinctionPage {
 
   startCreating(): void {
     this.creatingDistinction.set(true);
-    this.editingDistinction.set({ id: '', name: '', date: '' });
+    this.editingDistinction.set({ id: '', name: {}, date: '' });
   }
 
   startEditing(distinction: Distinction): void {
     this.creatingDistinction.set(false);
-    this.editingDistinction.set({ ...distinction });
+    this.editingDistinction.set({ ...distinction, name: { ...distinction.name } });
   }
 
   saveDistinction(distinction: Distinction): void {
-    const normalized = { ...distinction, name: distinction.name.trim() };
-    if (!normalized.name || !normalized.date) {
-      throw new Error('A distinction must have a name and a date.');
+    const name = {
+      en: distinction.name.en?.trim(),
+      fr: distinction.name.fr?.trim(),
+    };
+    const normalized = { ...distinction, name };
+    if (!Object.values(name).some((value) => value) || !normalized.date) {
+      throw new Error('A distinction must have a name in at least one language and a date.');
     }
 
     if (this.creatingDistinction()) {

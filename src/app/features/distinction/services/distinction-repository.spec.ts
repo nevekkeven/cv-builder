@@ -11,11 +11,11 @@ describe('DistinctionRepository', () => {
   });
 
   it('creates, reads, updates, and deletes distinctions', () => {
-    const created = repository.create({ name: 'Award', date: '2025-03-15' });
+    const created = repository.create({ name: { en: 'Award' }, date: '2025-03-15' });
     expect(created.id).toBeTruthy();
     expect(repository.getAll()).toEqual([created]);
 
-    const updated = { ...created, name: 'Updated award' };
+    const updated = { ...created, name: { en: 'Updated award', fr: 'Prix modifié' } };
     repository.update(created.id, updated);
     expect(repository.getAll()).toEqual([updated]);
 
@@ -26,8 +26,22 @@ describe('DistinctionRepository', () => {
   it('throws when updating a missing distinction', () => {
     expect(() => repository.update('missing', {
       id: 'missing',
-      name: 'Award',
+      name: { en: 'Award' },
       date: '2025-03-15',
     })).toThrowError('Distinction with id "missing" not found.');
+  });
+
+  it('migrates existing single-language names to English', () => {
+    localStorage.setItem('distinctions', JSON.stringify([{
+      id: 'legacy',
+      name: 'Award',
+      date: '2025-03-15',
+    }]));
+
+    expect(repository.getAll()).toEqual([{
+      id: 'legacy',
+      name: { en: 'Award' },
+      date: '2025-03-15',
+    }]);
   });
 });

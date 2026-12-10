@@ -1,24 +1,26 @@
 import { Component, model } from '@angular/core';
 import { form, FormField, FormValueControl, readonly, required } from '@angular/forms/signals';
 import { TranslocoPipe } from '@jsverse/transloco';
-import { TextInput } from '../../../../common/components/input/input';
+import { TranslatableInputs } from '../../../../common/components/translatable-inputs/translatable-inputs';
+import type { TranslatableLanguage } from '../../../../common/types';
 import { Distinction } from '../../types';
 
 @Component({
-  imports: [FormField, TextInput, TranslocoPipe],
+  imports: [FormField, TranslatableInputs, TranslocoPipe],
   selector: 'app-distinction-edit',
   templateUrl: './distinction-edit.html',
 })
 export class DistinctionEdit implements FormValueControl<Distinction> {
+  readonly languages: TranslatableLanguage[] = ['en', 'fr'];
+
   value = model<Distinction>({
     id: '',
-    name: '',
+    name: {},
     date: '',
   });
 
   distinctionForm = form(this.value, (path) => {
     readonly(path.id);
-    required(path.name);
     required(path.date);
   });
 }

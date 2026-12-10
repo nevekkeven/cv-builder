@@ -21,6 +21,9 @@ export class DistinctionList {
   deleteRequested = output<string>();
 
   canSave(distinction: Distinction): boolean {
-    return distinction.name.trim().length > 0 && distinction.date.length > 0;
+    return (
+      Object.values(distinction.name).some((value) => value.trim().length > 0) &&
+      distinction.date.length > 0
+    );
   }
 }

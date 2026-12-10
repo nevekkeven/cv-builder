@@ -1,4 +1,5 @@
 import { Service } from '@angular/core';
+import type { Translatable } from '../../../common/types';
 import { Distinction } from '../types';
 
 @Service()
@@ -8,7 +9,16 @@ export class DistinctionRepository {
   getAll(): Distinction[] {
     const data = localStorage.getItem(this.storageKey);
 
-    return data ? JSON.parse(data) as Distinction[] : [];
+    return data
+      ? (JSON.parse(data) as Array<Omit<Distinction, 'name'> & { name: string | Translatable }>).map(
+          (distinction) => ({
+            ...distinction,
+            name: typeof distinction.name === 'string'
+              ? { en: distinction.name }
+              : distinction.name,
+          }),
+        )
+      : [];
   }
 
   create(distinction: Omit<Distinction, 'id'>): Distinction {

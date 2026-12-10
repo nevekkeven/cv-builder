@@ -105,7 +105,7 @@
           [checked]="isDistinctionSelected(distinction.id)"
           (change)="toggleDistinction(distinction.id, $event)"
         />
-        {{ distinction.name }} — {{ distinction.date }}
+        {{ distinctionName(distinction) }} — {{ distinction.date }}
       </label>
     }
   }
