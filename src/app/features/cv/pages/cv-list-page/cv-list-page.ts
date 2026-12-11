@@ -20,6 +20,7 @@ import { CvDisplay } from '../../components/cv-display/cv-display';
 import { CvEdit } from '../../components/cv-edit/cv-edit';
 import { CvRepository } from '../../services/cv-repository';
 import { Cv } from '../../types';
+import type { CvDisplayModel } from '../../types/cv-display-model';
 
 @Component({
   imports: [CvDisplay, CvEdit, TranslocoPipe],
@@ -168,6 +169,20 @@ export class CvListPage {
     return cv.distinctionIds
       .map((id) => distinctionsById.get(id))
       .filter((distinction): distinction is Distinction => distinction !== undefined);
+  }
+
+  cvDisplayModel(cv: Cv): CvDisplayModel {
+    return {
+      ...cv,
+      contact: this.contact(),
+      summaries: this.summariesFor(cv),
+      links: this.linksFor(cv),
+      jobs: this.jobsFor(cv),
+      companies: this.companies(),
+      educations: this.educationsFor(cv),
+      certificatesAndPermits: this.certificatesAndPermitsFor(cv),
+      distinctions: this.distinctionsFor(cv),
+    };
   }
 
   canSave(cv: Cv): boolean {

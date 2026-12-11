@@ -54,15 +54,7 @@
       }
     } @else {
       <app-cv-display
-        [cv]="cv"
-        [contact]="contact()"
-        [summaries]="summariesFor(cv)"
-        [links]="linksFor(cv)"
-        [jobs]="jobsFor(cv)"
-        [companies]="companies()"
-        [educations]="educationsFor(cv)"
-        [certificatesAndPermits]="certificatesAndPermitsFor(cv)"
-        [distinctions]="distinctionsFor(cv)"
+        [cv]="cvDisplayModel(cv)"
       ></app-cv-display>
       <button
         type="button"

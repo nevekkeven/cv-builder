@@ -2,3 +2,4 @@ Component address display
 Component cv avec transclusion pour acceillir différent template de cv
 Template cv comppacte et aéré
 Renommer distinction en award
+Faire un select box pour sélectionner un cv à afficher.

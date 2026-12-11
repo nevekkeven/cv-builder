@@ -1,0 +1,52 @@
+<div class="page">
+    @if (cv().contact; as contact) {
+    <app-contact-display [contact]="contact"></app-contact-display>
+    }
+    @if (cv().summaries.length > 0) {
+    <section>
+        <h3>{{ 'features.summary.title' | transloco }}</h3>
+        @for (summary of cv().summaries; track summary.id) {
+        <app-summary-display [summary]="summary"></app-summary-display>
+        }
+    </section>
+    }
+    @if (cv().links.length > 0) {
+    <section>
+        <h3>{{ 'features.link.title' | transloco }}</h3>
+        @for (link of cv().links; track link.id) {
+        <app-link-display [item]="link"></app-link-display>
+        }
+    </section>
+    }
+    @if (cv().jobs.length === 0) {
+    <p>{{ 'features.cv.fields.noSelectedJobs' | transloco }}</p>
+    } @else {
+    @for (job of cv().jobs; track job.id) {
+    <app-job-display [job]="job" [company]="companyFor(job)"></app-job-display>
+    }
+    }
+    <section>
+        <h3>{{ 'features.cv.fields.education' | transloco }}</h3>
+        @for (education of cv().educations; track education.id) {
+        <app-education-display [education]="education"></app-education-display>
+        } @empty {
+        <p>{{ 'features.cv.fields.noEducation' | transloco }}</p>
+        }
+    </section>
+    <section>
+        <h3>{{ 'features.cv.fields.certificatesAndPermits' | transloco }}</h3>
+        @for (item of cv().certificatesAndPermits; track item.id) {
+        <app-certificate-and-permit-display [item]="item"></app-certificate-and-permit-display>
+        } @empty {
+        <p>{{ 'features.cv.fields.noCertificatesAndPermits' | transloco }}</p>
+        }
+    </section>
+    <section>
+        <h3>{{ 'features.cv.fields.distinctions' | transloco }}</h3>
+        @for (distinction of cv().distinctions; track distinction.id) {
+        <app-distinction-display [distinction]="distinction"></app-distinction-display>
+        } @empty {
+        <p>{{ 'features.cv.fields.noDistinctions' | transloco }}</p>
+        }
+    </section>
+</div>
