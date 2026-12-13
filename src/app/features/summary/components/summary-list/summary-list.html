@@ -39,7 +39,7 @@
         </button>
       }
     } @else {
-      <app-summary-display [summary]="summary"></app-summary-display>
+      <app-summary-display [summary]="summary.text"></app-summary-display>
       <button
         type="button"
         [disabled]="editingSummary() !== null"

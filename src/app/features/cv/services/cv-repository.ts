@@ -8,17 +8,21 @@ export class CvRepository {
   getAll(): Cv[] {
     const data = localStorage.getItem(this.storageKey);
 
-    return data
-      ? (JSON.parse(data) as Cv[]).map((cv) => ({
-          ...cv,
-        summaryIds: cv.summaryIds ?? [],
-        linkIds: cv.linkIds ?? [],
-          jobIds: cv.jobIds ?? [],
-          educationIds: cv.educationIds ?? [],
-          certificateAndPermitIds: cv.certificateAndPermitIds ?? [],
-          distinctionIds: cv.distinctionIds ?? [],
-        }))
-      : [];
+    if (!data) {
+      return [];
+    }
+
+    type StoredCv = Partial<Cv> & Pick<Cv, 'id' | 'name'> & { summaryIds?: string[] };
+
+    return (JSON.parse(data) as StoredCv[]).map(({ summaryId, summaryIds, ...cv }) => ({
+      ...cv,
+      summaryId: summaryId ?? summaryIds?.[0] ?? '',
+      linkIds: cv.linkIds ?? [],
+      jobIds: cv.jobIds ?? [],
+      educationIds: cv.educationIds ?? [],
+      certificateAndPermitIds: cv.certificateAndPermitIds ?? [],
+      distinctionIds: cv.distinctionIds ?? [],
+    }));
   }
 
   create(cv: Omit<Cv, 'id'>): Cv {

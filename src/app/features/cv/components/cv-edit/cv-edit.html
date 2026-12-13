@@ -4,16 +4,26 @@
 ></app-text-input>
 
 <fieldset>
-  <legend>{{ 'features.cv.fields.summaries' | transloco }}</legend>
+  <legend>{{ 'features.cv.fields.summary' | transloco }}</legend>
   @if (summaries().length === 0) {
     <p>{{ 'features.cv.fields.noSummaries' | transloco }}</p>
   } @else {
+    <label>
+      <input
+        type="radio"
+        name="summaryId"
+        [checked]="value().summaryId === ''"
+        (change)="selectSummary('')"
+      />
+      {{ 'features.cv.fields.noSummarySelected' | transloco }}
+    </label>
     @for (summary of summaries(); track summary.id) {
       <label>
         <input
-          type="checkbox"
-          [checked]="isSummarySelected(summary.id)"
-          (change)="toggleSummary(summary.id, $event)"
+          type="radio"
+          name="summaryId"
+          [checked]="value().summaryId === summary.id"
+          (change)="selectSummary(summary.id)"
         />
         <span [title]="summary.text">{{ summaryPreview(summary) }}</span>
       </label>

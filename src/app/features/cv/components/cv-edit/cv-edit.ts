@@ -29,7 +29,7 @@ export class CvEdit implements FormValueControl<Cv> {
   value = model<Cv>({
     id: '',
     name: '',
-    summaryIds: [],
+    summaryId: '',
     linkIds: [],
     jobIds: [],
     educationIds: [],
@@ -42,18 +42,8 @@ export class CvEdit implements FormValueControl<Cv> {
     required(path.name);
   });
 
-  isSummarySelected(summaryId: string): boolean {
-    return this.value().summaryIds.includes(summaryId);
-  }
-
-  toggleSummary(summaryId: string, event: Event): void {
-    const selected = (event.currentTarget as HTMLInputElement).checked;
-    this.value.update((cv) => ({
-      ...cv,
-      summaryIds: selected
-        ? [...new Set([...cv.summaryIds, summaryId])]
-        : cv.summaryIds.filter((id) => id !== summaryId),
-    }));
+  selectSummary(summaryId: string): void {
+    this.value.update((cv) => ({ ...cv, summaryId }));
   }
 
   summaryPreview(summary: Summary): string {

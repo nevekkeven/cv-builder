@@ -16,14 +16,14 @@ describe('CompactCv', () => {
     fixture.componentRef.setInput('cv', {
       id: 'cv-1',
       name: 'Test CV',
-      summaryIds: [],
+      summaryId: '',
       linkIds: [],
       jobIds: [],
       educationIds: [],
       certificateAndPermitIds: [],
       distinctionIds: [],
       contact: null,
-      summaries: [],
+      summary: '',
       links: [],
       jobs: [],
       companies: [],
@@ -38,7 +38,7 @@ describe('CompactCv', () => {
     expect(component).toBeTruthy();
   });
 
-  it('uses the contact, summaries, and links from its CV input', () => {
+  it('uses the contact, summary, and links from its CV input', () => {
     fixture.componentRef.setInput('cv', {
       ...component.cv(),
       contact: {
@@ -53,12 +53,12 @@ describe('CompactCv', () => {
         phone: '123456789',
         email: 'ada@example.com',
       },
-      summaries: [{ id: 'summary-1', text: 'Experienced developer.' }],
+      summary: 'Experienced developer.',
       links: [{ id: 'link-1', link: 'https://example.com' }],
     });
     fixture.detectChanges();
 
-    expect(fixture.nativeElement.querySelector('app-contact-display')).toBeTruthy();
+    expect(fixture.nativeElement.querySelector('app-compact-contact-display')).toBeTruthy();
     expect(fixture.nativeElement.querySelector('app-summary-display')).toBeTruthy();
     expect(
       fixture.nativeElement.querySelector('app-link-display a').getAttribute('href'),

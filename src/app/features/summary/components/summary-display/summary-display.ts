@@ -1,5 +1,4 @@
 import { Component, input } from '@angular/core';
-import { Summary } from '../../types';
 
 @Component({
   imports: [],
@@ -8,5 +7,5 @@ import { Summary } from '../../types';
   templateUrl: './summary-display.html',
 })
 export class SummaryDisplay {
-  summary = input.required<Summary>();
+  summary = input.required<string>();
 }

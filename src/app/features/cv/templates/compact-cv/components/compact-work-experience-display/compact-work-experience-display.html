@@ -1,0 +1,36 @@
+<div>
+    <h3>{{ job().positionName }}</h3>
+    <div appInlineList>
+        <span>{{ company()?.name ??  '' }}</span>
+        <span>{{ company()?.address.city ?? ''}}</span>
+    </div>
+    <div>
+        <p>
+            {{ job().jobPeriod.start.month }}/{{ job().jobPeriod.start.year }}
+            –
+            {{ job().jobPeriod.end.month }}/{{ job().jobPeriod.end.year }}
+        </p>
+    </div>
+
+
+    @if (job().tasks.length > 0) {
+    <section>
+        <h4>{{ 'features.job.fields.tasks' | transloco }}</h4>
+        <ul>
+            @for (task of job().tasks; track $index) {
+            <li>{{ task }}</li>
+            }
+        </ul>
+    </section>
+    }
+    @if (job().technologies.length > 0) {
+    <section>
+        <h4>{{ 'features.job.fields.technologies' | transloco }}</h4>
+        <ul>
+            @for (technology of job().technologies; track $index) {
+            <li>{{ technology }}</li>
+            }
+        </ul>
+    </section>
+    }
+</div>

@@ -65,8 +65,10 @@
             "title": "My CVs",
             "fields": {
                 "name": "CV name",
-                "summaries": "Summary",
+                "summary": "Summary",
+                "workExperience": "Work experience",
                 "noSummaries": "No summaries available.",
+                "noSummarySelected": "No summary",
                 "links": "Links",
                 "noLinks": "No links available.",
                 "jobs": "Work experience",
@@ -78,6 +80,14 @@
                 "noCertificatesAndPermits": "No certificates or permits available.",
                 "distinctions": "Distinctions",
                 "noDistinctions": "No distinctions available."
+            },
+            "sections": {
+                "summary": "Summary",
+                "links": "Links",
+                "jobs": "Work experience",
+                "education": "Education",
+                "certificatesAndPermits": "Certificates and permits",
+                "distinctions": "Distinctions"
             },
             "actions": {
                 "downloadPdf": "Download PDF"

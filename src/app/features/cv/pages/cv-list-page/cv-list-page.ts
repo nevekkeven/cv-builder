@@ -55,7 +55,7 @@ export class CvListPage {
     this.editingCv.set({
       id: '',
       name: '',
-      summaryIds: [],
+      summaryId: '',
       linkIds: [],
       jobIds: [],
       educationIds: [],
@@ -68,7 +68,6 @@ export class CvListPage {
     this.creatingCv.set(false);
     this.editingCv.set({
       ...cv,
-      summaryIds: [...(cv.summaryIds ?? [])],
       linkIds: [...(cv.linkIds ?? [])],
       jobIds: [...cv.jobIds],
       educationIds: [...cv.educationIds],
@@ -93,7 +92,7 @@ export class CvListPage {
     const savedCv = {
       ...cv,
       name: cv.name.trim(),
-      summaryIds: (cv.summaryIds ?? []).filter((id) => availableSummaryIds.has(id)),
+      summaryId: availableSummaryIds.has(cv.summaryId) ? cv.summaryId : '',
       linkIds: (cv.linkIds ?? []).filter((id) => availableLinkIds.has(id)),
       jobIds: cv.jobIds.filter((jobId) => availableJobIds.has(jobId)),
       educationIds: cv.educationIds.filter((id) => availableEducationIds.has(id)),
@@ -106,7 +105,7 @@ export class CvListPage {
     if (this.creatingCv()) {
       this.cvRepository.create({
         name: savedCv.name,
-        summaryIds: savedCv.summaryIds,
+        summaryId: savedCv.summaryId,
         linkIds: savedCv.linkIds,
         jobIds: savedCv.jobIds,
         educationIds: savedCv.educationIds,
@@ -134,11 +133,8 @@ export class CvListPage {
       .filter((job): job is Job => job !== undefined);
   }
 
-  summariesFor(cv: Cv): Summary[] {
-    const summariesById = new Map(this.summaries().map((summary) => [summary.id, summary]));
-    return (cv.summaryIds ?? [])
-      .map((id) => summariesById.get(id))
-      .filter((summary): summary is Summary => summary !== undefined);
+  summaryFor(cv: Cv): string {
+    return this.summaries().find((summary) => summary.id === cv.summaryId)?.text ?? '';
   }
 
   linksFor(cv: Cv): Link[] {
@@ -175,7 +171,7 @@ export class CvListPage {
     return {
       ...cv,
       contact: this.contact(),
-      summaries: this.summariesFor(cv),
+      summary: this.summaryFor(cv),
       links: this.linksFor(cv),
       jobs: this.jobsFor(cv),
       companies: this.companies(),

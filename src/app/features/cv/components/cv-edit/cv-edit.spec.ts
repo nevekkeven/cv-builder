@@ -69,13 +69,14 @@ describe('CvEdit', () => {
     expect(component.value().distinctionIds).toEqual(['distinction-1']);
   });
 
-  it('updates selected summary IDs', () => {
-    const event = { currentTarget: { checked: true } } as unknown as Event;
+  it('keeps only one selected summary ID and allows clearing it', () => {
+    component.selectSummary('summary-1');
+    component.selectSummary('summary-2');
 
-    component.toggleSummary('summary-1', event);
-    component.toggleSummary('summary-2', event);
+    expect(component.value().summaryId).toBe('summary-2');
 
-    expect(component.value().summaryIds).toEqual(['summary-1', 'summary-2']);
+    component.selectSummary('');
+    expect(component.value().summaryId).toBe('');
   });
 
   it('updates selected link IDs', () => {

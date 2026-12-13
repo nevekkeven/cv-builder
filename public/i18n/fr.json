@@ -65,8 +65,10 @@
             "title": "Mes CV",
             "fields": {
                 "name": "Nom du CV",
-                "summaries": "Résumé",
+                "summary": "Résumé",
+                "workExperience": "Expériences professionnelles",
                 "noSummaries": "Aucun résumé disponible.",
+                "noSummarySelected": "Aucun résumé",
                 "links": "Liens",
                 "noLinks": "Aucun lien disponible.",
                 "jobs": "Expériences professionnelles",
@@ -78,6 +80,14 @@
                 "noCertificatesAndPermits": "Aucune attestation ni aucun permis disponible.",
                 "distinctions": "Distinctions",
                 "noDistinctions": "Aucune distinction disponible."
+            },
+            "sections": {
+                "summary": "Résumé",
+                "links": "Liens",
+                "jobs": "Expériences professionnelles",
+                "education": "Formations",
+                "certificatesAndPermits": "Attestations et permis",
+                "distinction": "Distinctions"
             },
             "actions": {
                 "downloadPdf": "Télécharger en PDF"

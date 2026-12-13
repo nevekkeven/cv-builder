@@ -1,38 +1,35 @@
 <div class="page">
     @if (cv().contact; as contact) {
-    <app-contact-display [contact]="contact"></app-contact-display>
+    <app-compact-contact-display [contact]="contact"></app-compact-contact-display>
     }
-    @if (cv().summaries.length > 0) {
+    @if (cv().summary; as summary) {
     <section>
-        <h3>{{ 'features.summary.title' | transloco }}</h3>
-        @for (summary of cv().summaries; track summary.id) {
+        <h2>{{ 'features.cv.sections.summary' | transloco }}</h2>
         <app-summary-display [summary]="summary"></app-summary-display>
-        }
     </section>
     }
     @if (cv().links.length > 0) {
     <section>
-        <h3>{{ 'features.link.title' | transloco }}</h3>
+        <h3>{{ 'features.cv.sections.links' | transloco }}</h3>
         @for (link of cv().links; track link.id) {
         <app-link-display [item]="link"></app-link-display>
         }
     </section>
     }
-    @if (cv().jobs.length === 0) {
-    <p>{{ 'features.cv.fields.noSelectedJobs' | transloco }}</p>
-    } @else {
+    @if (cv().jobs.length > 0) {
+    <h2>{{ 'features.cv.sections.jobs' | transloco }}</h2>
     @for (job of cv().jobs; track job.id) {
-    <app-job-display [job]="job" [company]="companyFor(job)"></app-job-display>
+    <app-compact-work-experience-display [job]="job" [company]="companyFor(job)"></app-compact-work-experience-display>
     }
     }
+    @if (cv().educations.length > 0) {
     <section>
         <h3>{{ 'features.cv.fields.education' | transloco }}</h3>
         @for (education of cv().educations; track education.id) {
         <app-education-display [education]="education"></app-education-display>
-        } @empty {
-        <p>{{ 'features.cv.fields.noEducation' | transloco }}</p>
         }
     </section>
+    }
     <section>
         <h3>{{ 'features.cv.fields.certificatesAndPermits' | transloco }}</h3>
         @for (item of cv().certificatesAndPermits; track item.id) {

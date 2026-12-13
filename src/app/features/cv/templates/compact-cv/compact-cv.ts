@@ -10,13 +10,15 @@ import { LinkDisplay } from '../../../link/components/link-display/link-display'
 import type { Company } from '../../../company/types';
 import type { Job } from '../../../job/types';
 import type { CvDisplayModel } from '../../types/cv-display-model';
+import { CompactContactDisplay } from './components/compact-contact-display/compact-contact-display';
+import { CompactWorkExperienceDisplay } from './components/compact-work-experience-display/compact-work-experience-display';
 
 @Component({
   imports: [
-    ContactDisplay,
+    CompactContactDisplay,
+    CompactWorkExperienceDisplay,
     SummaryDisplay,
     LinkDisplay,
-    JobDisplay,
     EducationDisplay,
     CertificateAndPermitDisplay,
     DistinctionDisplay,

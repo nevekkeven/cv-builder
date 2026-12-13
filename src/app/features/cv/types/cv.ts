@@ -1,7 +1,7 @@
 export interface Cv {
   id: string;
   name: string;
-  summaryIds: string[];
+  summaryId: string;
   linkIds: string[];
   jobIds: string[];
   educationIds: string[];

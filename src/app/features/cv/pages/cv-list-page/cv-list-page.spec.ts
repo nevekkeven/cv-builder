@@ -92,7 +92,7 @@ describe('CvListPage', () => {
     component.saveCv({
       id: '',
       name: 'Frontend',
-      summaryIds: ['summary-1'],
+      summaryId: 'summary-1',
       linkIds: ['link-1'],
       jobIds: ['job-1'],
       educationIds: [],
@@ -103,7 +103,7 @@ describe('CvListPage', () => {
     expect(component.cvs()).toEqual([{
       id: 'cv-1',
       name: 'Frontend',
-      summaryIds: ['summary-1'],
+      summaryId: 'summary-1',
       linkIds: ['link-1'],
       jobIds: ['job-1'],
       educationIds: [],
@@ -118,7 +118,7 @@ describe('CvListPage', () => {
     const cv: Cv = {
       id: 'cv-existing',
       name: 'Frontend',
-      summaryIds: [],
+      summaryId: '',
       linkIds: [],
       jobIds: ['job-1'],
       educationIds: [],
@@ -139,7 +139,7 @@ describe('CvListPage', () => {
     const cv: Cv = {
       id: 'cv-contact',
       name: 'Frontend',
-      summaryIds: [],
+      summaryId: '',
       linkIds: [],
       jobIds: [],
       educationIds: [],
@@ -158,11 +158,11 @@ describe('CvListPage', () => {
     expect(headings[1]).toBe('Frontend');
   });
 
-  it('renders the selected summaries in the CV', () => {
+  it('renders the selected summary text in the CV', () => {
     const cv: Cv = {
       id: 'cv-summary',
       name: 'Frontend',
-      summaryIds: ['summary-1', 'summary-2'],
+      summaryId: 'summary-1',
       linkIds: [],
       jobIds: [],
       educationIds: [],
@@ -173,16 +173,17 @@ describe('CvListPage', () => {
     fixture.detectChanges();
 
     const summaries = fixture.nativeElement.querySelectorAll('app-summary-display');
-    expect(summaries.length).toBe(2);
+    expect(summaries.length).toBe(1);
     expect(fixture.nativeElement.textContent).toContain('Experienced software developer.');
-    expect(fixture.nativeElement.textContent).toContain('A second professional profile.');
+    expect(fixture.nativeElement.textContent).not.toContain('A second professional profile.');
+    expect(component.cvDisplayModel(cv).summary).toBe('Experienced software developer.');
   });
 
   it('renders the selected links in the CV', () => {
     const cv: Cv = {
       id: 'cv-links',
       name: 'Frontend',
-      summaryIds: [],
+      summaryId: '',
       linkIds: ['link-1', 'link-2'],
       jobIds: [],
       educationIds: [],
