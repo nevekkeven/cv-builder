@@ -14,6 +14,7 @@ export class EducationEdit implements FormValueControl<Education> {
   value = model<Education>({
     id: '',
     name: '',
+    institutionName: '',
     place: '',
     educationPeriod: {
       start: new Date(Number.NaN),
@@ -24,6 +25,7 @@ export class EducationEdit implements FormValueControl<Education> {
   educationForm = form(this.value, (path) => {
     readonly(path.id);
     required(path.name);
+    required(path.institutionName);
     required(path.place);
   });
 }

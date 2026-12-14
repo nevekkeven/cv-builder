@@ -23,6 +23,7 @@ export class EducationList {
 
   canSave(education: Education): boolean {
     return education.name.trim().length > 0
+      && education.institutionName.trim().length > 0
       && education.place.trim().length > 0
       && isValidDateRange(education.educationPeriod);
   }

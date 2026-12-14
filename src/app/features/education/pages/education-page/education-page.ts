@@ -22,6 +22,7 @@ export class EducationPage {
     this.editingEducation.set({
       id: '',
       name: '',
+      institutionName: '',
       place: '',
       educationPeriod: {
         start: new Date(Number.NaN),
@@ -39,15 +40,17 @@ export class EducationPage {
     const normalized = {
       ...education,
       name: education.name.trim(),
+      institutionName: education.institutionName.trim(),
       place: education.place.trim(),
     };
-    if (!normalized.name || !normalized.place || !isValidDateRange(normalized.educationPeriod)) {
+    if (!normalized.name || !normalized.institutionName || !normalized.place || !isValidDateRange(normalized.educationPeriod)) {
       throw new Error('An education must have a name, a place, and a valid month range.');
     }
 
     if (this.creatingEducation()) {
       this.repository.create({
         name: normalized.name,
+        institutionName: normalized.institutionName,
         place: normalized.place,
         educationPeriod: normalized.educationPeriod,
       });

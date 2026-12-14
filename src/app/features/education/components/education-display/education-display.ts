@@ -1,9 +1,9 @@
-import { DatePipe } from '@angular/common';
 import { Component, input } from '@angular/core';
 import { Education } from '../../types';
+import { DateRangeDisplay } from '../../../../common/components/date-range-display/date-range-display';
 
 @Component({
-  imports: [DatePipe],
+  imports: [DateRangeDisplay],
   selector: 'app-education-display',
   templateUrl: './education-display.html',
 })

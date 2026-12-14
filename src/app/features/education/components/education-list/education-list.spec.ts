@@ -18,6 +18,7 @@ describe('EducationList', () => {
       {
         id: 'education-1',
         name: 'Computer science',
+        institutionName: 'University of Montreal',
         place: 'Montreal',
         educationPeriod: {
           start: monthDate(2022, '09'),
@@ -27,6 +28,7 @@ describe('EducationList', () => {
       {
         id: 'education-2',
         name: 'Mathematics',
+        institutionName: 'University of Montreal',
         place: 'Quebec',
         educationPeriod: {
           start: monthDate(2021, '09'),

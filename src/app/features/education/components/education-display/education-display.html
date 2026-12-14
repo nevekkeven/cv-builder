@@ -1,5 +1,6 @@
 <article>
   <h2>{{ education().name }}</h2>
+  <p>{{ education().institutionName }}</p>
   <p>{{ education().place }}</p>
-  <p>{{ education().educationPeriod.start | date: 'MM/yyyy' }} ? {{ education().educationPeriod.end | date: 'MM/yyyy' }}</p>
+  <app-date-range-display [range]="education().educationPeriod" [format]="'MMMM y'"></app-date-range-display>
 </article>

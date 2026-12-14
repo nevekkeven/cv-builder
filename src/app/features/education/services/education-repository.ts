@@ -12,6 +12,7 @@ export class EducationRepository {
     return data
       ? (JSON.parse(data) as Education[]).map((education) => ({
           ...education,
+          institutionName: education.institutionName ?? '',
           educationPeriod: restoreDateRange(education.educationPeriod),
         }))
       : [];

@@ -122,6 +122,7 @@
         "education": {
             "title": "Education",
             "fields": {
+                "institutionName": "Institution name",
                 "name": "Name",
                 "place": "Location",
                 "educationPeriod": "Education period",

@@ -45,6 +45,7 @@ describe('EducationPage', () => {
     component.saveEducation({
       id: '',
       name: 'Computer science',
+      institutionName: 'University of Montreal',
       place: 'Montreal',
       educationPeriod: {
         start: monthDate(2022, '09'),
@@ -55,6 +56,7 @@ describe('EducationPage', () => {
       {
         id: 'education-new',
         name: 'Computer science',
+        institutionName: 'University of Montreal',
         place: 'Montreal',
         educationPeriod: {
           start: monthDate(2022, '09'),
@@ -73,6 +75,7 @@ describe('EducationPage', () => {
     storedEducations.push({
       id: 'education-1',
       name: 'Computer science',
+      institutionName: 'University of Montreal',
       place: 'Montreal',
       educationPeriod: {
         start: monthDate(2022, '09'),

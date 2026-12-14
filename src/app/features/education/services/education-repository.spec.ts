@@ -14,6 +14,7 @@ describe('EducationRepository', () => {
   it('creates, reads, updates, and deletes educations', () => {
     const created = repository.create({
       name: 'Computer science',
+      institutionName: 'University of Montreal',
       place: 'Montreal',
       educationPeriod: {
         start: monthDate(2022, '09'),
@@ -35,6 +36,7 @@ describe('EducationRepository', () => {
     expect(() => repository.update('missing', {
       id: 'missing',
       name: 'Computer science',
+      institutionName: 'University of Montreal',
       place: 'Montreal',
       educationPeriod: {
         start: monthDate(2022, '09'),
