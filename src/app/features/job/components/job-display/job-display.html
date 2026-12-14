@@ -1,6 +1,6 @@
 <article>
   <h2>{{ job().positionName }}</h2>
-  <p>{{ job().jobPeriod.start | date: 'MM/yyyy' }} ? {{ job().jobPeriod.end | date: 'MM/yyyy' }}</p>
+  <p>{{ job().jobPeriod.start | localizedDate: 'MM/yyyy' }} ? {{ job().jobPeriod.end | localizedDate: 'MM/yyyy' }}</p>
   @if (company(); as company) {
     <app-company-display [company]="company"></app-company-display>
   } @else {
