@@ -1,9 +1,9 @@
-import { MonthRange } from '../../../common/types/month-range';
+import { DateRange } from '../../../common/types/date-range';
 
 export interface Job {
   id: string;
   positionName: string;
-  jobPeriod: MonthRange;
+  jobPeriod: DateRange;
   companyId: string;
   tasks: string[];
   technologies: string[];

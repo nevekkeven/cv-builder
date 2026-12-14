@@ -1,6 +1,6 @@
 import { Component, inject, signal } from '@angular/core';
 import { TranslocoPipe } from '@jsverse/transloco';
-import { isValidMonthRange } from '../../../../common/types/month-range';
+import { isValidDateRange } from '../../../../common/types/date-range';
 import { EducationList } from '../../components/education-list/education-list';
 import { EducationRepository } from '../../services/education-repository';
 import { Education } from '../../types';
@@ -24,8 +24,8 @@ export class EducationPage {
       name: '',
       place: '',
       educationPeriod: {
-        start: { year: null, month: '' },
-        end: { year: null, month: '' },
+        start: new Date(Number.NaN),
+        end: new Date(Number.NaN),
       },
     });
   }
@@ -41,7 +41,7 @@ export class EducationPage {
       name: education.name.trim(),
       place: education.place.trim(),
     };
-    if (!normalized.name || !normalized.place || !isValidMonthRange(normalized.educationPeriod)) {
+    if (!normalized.name || !normalized.place || !isValidDateRange(normalized.educationPeriod)) {
       throw new Error('An education must have a name, a place, and a valid month range.');
     }
 

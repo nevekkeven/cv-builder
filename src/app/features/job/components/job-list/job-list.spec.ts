@@ -1,3 +1,4 @@
+import { monthDate } from '../../../../common/types/date-range';
 import { ComponentFixture, TestBed } from '@angular/core/testing';
 import { TranslocoTestingModule } from '@jsverse/transloco';
 import { Company } from '../../../company/types';
@@ -41,8 +42,8 @@ describe('JobList', () => {
         id: 'job-1',
         positionName: 'Developer',
         jobPeriod: {
-          start: { month: '01', year: 2022 },
-          end: { month: '12', year: 2024 },
+          start: monthDate(2022, '01'),
+          end: monthDate(2024, '12'),
         },
         companyId: 'company-1',
         tasks: ['Develop features', 'Review code'],
@@ -52,8 +53,8 @@ describe('JobList', () => {
         id: 'job-2',
         positionName: 'Designer',
         jobPeriod: {
-          start: { month: '01', year: 2020 },
-          end: { month: '12', year: 2022 },
+          start: monthDate(2020, '01'),
+          end: monthDate(2022, '12'),
         },
         companyId: 'company-2',
         tasks: [],
@@ -80,7 +81,7 @@ describe('JobList', () => {
     expect(fixture.nativeElement.querySelectorAll('app-job-edit').length).toBe(1);
     expect(fixture.nativeElement.querySelectorAll('app-job-display').length).toBe(1);
     expect(
-      fixture.nativeElement.querySelector('app-month-range-input select').options.length,
+      fixture.nativeElement.querySelector('app-date-range-input select').options.length,
     ).toBe(13);
   });
 

@@ -1,3 +1,4 @@
+import { monthDate } from '../../../../common/types/date-range';
 import { ComponentFixture, TestBed } from '@angular/core/testing';
 import { TranslocoTestingModule } from '@jsverse/transloco';
 import { Education } from '../../types';
@@ -46,8 +47,8 @@ describe('EducationPage', () => {
       name: 'Computer science',
       place: 'Montreal',
       educationPeriod: {
-        start: { year: 2022, month: '09' },
-        end: { year: 2025, month: '06' },
+        start: monthDate(2022, '09'),
+        end: monthDate(2025, '06'),
       },
     });
     expect(component.educations()).toEqual([
@@ -56,8 +57,8 @@ describe('EducationPage', () => {
         name: 'Computer science',
         place: 'Montreal',
         educationPeriod: {
-          start: { year: 2022, month: '09' },
-          end: { year: 2025, month: '06' },
+          start: monthDate(2022, '09'),
+          end: monthDate(2025, '06'),
         },
       },
     ]);
@@ -74,8 +75,8 @@ describe('EducationPage', () => {
       name: 'Computer science',
       place: 'Montreal',
       educationPeriod: {
-        start: { year: 2022, month: '09' },
-        end: { year: 2025, month: '06' },
+        start: monthDate(2022, '09'),
+        end: monthDate(2025, '06'),
       },
     });
     component.educations.set([...storedEducations]);

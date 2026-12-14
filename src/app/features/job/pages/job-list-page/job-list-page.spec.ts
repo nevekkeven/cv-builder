@@ -1,3 +1,4 @@
+import { monthDate } from '../../../../common/types/date-range';
 import { ComponentFixture, TestBed } from '@angular/core/testing';
 import { TranslocoTestingModule } from '@jsverse/transloco';
 import { CompanyRepository } from '../../../company/services/company-repository';
@@ -63,8 +64,8 @@ describe('JobListPage', () => {
       ...component.editingJob()!,
       positionName: 'Developer',
       jobPeriod: {
-        start: { month: '01', year: 2022 },
-        end: { month: '12', year: 2024 },
+        start: monthDate(2022, '01'),
+        end: monthDate(2024, '12'),
       },
       companyId: company.id,
       tasks: ['Build features'],
@@ -76,8 +77,8 @@ describe('JobListPage', () => {
     expect(createdJobs).toEqual([{
       positionName: 'Developer',
       jobPeriod: {
-        start: { month: '01', year: 2022 },
-        end: { month: '12', year: 2024 },
+        start: monthDate(2022, '01'),
+        end: monthDate(2024, '12'),
       },
       companyId: company.id,
       tasks: ['Build features'],
@@ -93,8 +94,8 @@ describe('JobListPage', () => {
       id: 'job-1',
       positionName: 'Developer',
       jobPeriod: {
-        start: { month: '01', year: 2022 },
-        end: { month: '12', year: 2024 },
+        start: monthDate(2022, '01'),
+        end: monthDate(2024, '12'),
       },
       companyId: company.id,
       tasks: [],

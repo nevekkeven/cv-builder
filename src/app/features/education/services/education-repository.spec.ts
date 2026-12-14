@@ -1,3 +1,4 @@
+import { monthDate } from '../../../common/types/date-range';
 import { TestBed } from '@angular/core/testing';
 import { EducationRepository } from './education-repository';
 
@@ -15,8 +16,8 @@ describe('EducationRepository', () => {
       name: 'Computer science',
       place: 'Montreal',
       educationPeriod: {
-        start: { year: 2022, month: '09' },
-        end: { year: 2025, month: '06' },
+        start: monthDate(2022, '09'),
+        end: monthDate(2025, '06'),
       },
     });
     expect(created.id).toBeTruthy();
@@ -36,8 +37,8 @@ describe('EducationRepository', () => {
       name: 'Computer science',
       place: 'Montreal',
       educationPeriod: {
-        start: { year: 2022, month: '09' },
-        end: { year: 2025, month: '06' },
+        start: monthDate(2022, '09'),
+        end: monthDate(2025, '06'),
       },
     })).toThrowError('Education with id "missing" not found.');
   });

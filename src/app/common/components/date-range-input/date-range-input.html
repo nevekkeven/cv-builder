@@ -1,11 +1,11 @@
 <fieldset>
   <legend>{{ legend() }}</legend>
   <div>
-    <label for="month-range-start-month">{{ startLabel() }} — {{ monthLabel() }}</label>
+    <label for="date-range-start-month">{{ startLabel() }} — {{ monthLabel() }}</label>
     <select
-      id="month-range-start-month"
+      id="date-range-start-month"
       required
-      [value]="value().start.month"
+      [value]="month('start')"
       (change)="setMonth('start', $event)"
     >
       <option value="" disabled>{{ selectMonthLabel() }}</option>
@@ -13,24 +13,24 @@
         <option [value]="month">{{ month }}</option>
       }
     </select>
-    <label for="month-range-start-year">{{ startLabel() }} — {{ yearLabel() }}</label>
+    <label for="date-range-start-year">{{ startLabel() }} — {{ yearLabel() }}</label>
     <input
-      id="month-range-start-year"
+      id="date-range-start-year"
       type="number"
       min="1"
       max="9999"
       step="1"
       required
-      [value]="value().start.year ?? ''"
+      [value]="year('start')"
       (input)="setYear('start', $event)"
     />
   </div>
   <div>
-    <label for="month-range-end-month">{{ endLabel() }} — {{ monthLabel() }}</label>
+    <label for="date-range-end-month">{{ endLabel() }} — {{ monthLabel() }}</label>
     <select
-      id="month-range-end-month"
+      id="date-range-end-month"
       required
-      [value]="value().end.month"
+      [value]="month('end')"
       (change)="setMonth('end', $event)"
     >
       <option value="" disabled>{{ selectMonthLabel() }}</option>
@@ -38,15 +38,15 @@
         <option [value]="month">{{ month }}</option>
       }
     </select>
-    <label for="month-range-end-year">{{ endLabel() }} — {{ yearLabel() }}</label>
+    <label for="date-range-end-year">{{ endLabel() }} — {{ yearLabel() }}</label>
     <input
-      id="month-range-end-year"
+      id="date-range-end-year"
       type="number"
       min="1"
       max="9999"
       step="1"
       required
-      [value]="value().end.year ?? ''"
+      [value]="year('end')"
       (input)="setYear('end', $event)"
     />
   </div>

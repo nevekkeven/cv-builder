@@ -1,4 +1,18 @@
-h3, h4 {
+h3 {
     margin-bottom: 0;
 }
 
+h4,
+ul {
+    margin: 0;
+    margin-block-start: 0;
+    padding-inline-start: 15px;
+}
+
+.company-name {
+    font-weight: bold;
+}
+
+app-date-range-display {
+    font-size: 0.8rem;
+}

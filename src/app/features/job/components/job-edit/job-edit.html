@@ -2,7 +2,7 @@
   [label]="'features.job.fields.professionalExperience.positionName' | transloco"
   [formField]="jobForm.positionName"
 ></app-text-input>
-<app-month-range-input
+<app-date-range-input
   [legend]="'features.job.fields.professionalExperience.jobPeriod' | transloco"
   [startLabel]="'features.job.fields.professionalExperience.startMonth' | transloco"
   [endLabel]="'features.job.fields.professionalExperience.endMonth' | transloco"
@@ -10,7 +10,7 @@
   [yearLabel]="'features.job.fields.professionalExperience.year' | transloco"
   [selectMonthLabel]="'features.job.fields.professionalExperience.selectMonth' | transloco"
   [formField]="jobForm.jobPeriod"
-></app-month-range-input>
+></app-date-range-input>
 <label for="job-company">{{ 'features.job.fields.company' | transloco }}</label>
 <select id="job-company" [formField]="jobForm.companyId">
   <option value="" disabled>{{ 'features.job.fields.selectCompany' | transloco }}</option>

@@ -3,7 +3,7 @@ import { CompanyRepository } from '../../../company/services/company-repository'
 import { JobList } from '../../components/job-list/job-list';
 import { JobRepository } from '../../services/job-repository';
 import { Job } from '../../types';
-import { isValidMonthRange } from '../../../../common/types/month-range';
+import { isValidDateRange } from '../../../../common/types/date-range';
 
 @Component({
   imports: [JobList],
@@ -32,8 +32,8 @@ export class JobListPage {
       id: '',
       positionName: '',
       jobPeriod: {
-        start: { year: null, month: '' },
-        end: { year: null, month: '' },
+        start: new Date(Number.NaN),
+        end: new Date(Number.NaN),
       },
       companyId: '',
       tasks: [],
@@ -42,7 +42,7 @@ export class JobListPage {
   }
 
   saveJob(job: Job): void {
-    if (!isValidMonthRange(job.jobPeriod)) {
+    if (!isValidDateRange(job.jobPeriod)) {
       throw new Error('A job must have a valid month range.');
     }
 

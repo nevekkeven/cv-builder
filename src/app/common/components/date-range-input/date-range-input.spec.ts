@@ -1,16 +1,17 @@
+import { monthDate } from '../../types/date-range';
 import { ComponentFixture, TestBed } from '@angular/core/testing';
-import { MonthRangeInput } from './month-range-input';
+import { DateRangeInput } from './date-range-input';
 
-describe('MonthRangeInput', () => {
-  let component: MonthRangeInput;
-  let fixture: ComponentFixture<MonthRangeInput>;
+describe('DateRangeInput', () => {
+  let component: DateRangeInput;
+  let fixture: ComponentFixture<DateRangeInput>;
 
   beforeEach(async () => {
     await TestBed.configureTestingModule({
-      imports: [MonthRangeInput],
+      imports: [DateRangeInput],
     }).compileComponents();
 
-    fixture = TestBed.createComponent(MonthRangeInput);
+    fixture = TestBed.createComponent(DateRangeInput);
     component = fixture.componentInstance;
     fixture.componentRef.setInput('legend', 'Period');
     fixture.componentRef.setInput('startLabel', 'Start month');
@@ -23,8 +24,8 @@ describe('MonthRangeInput', () => {
 
   it('lets the user change the year and month for both ends of a range', () => {
     component.value.set({
-      start: { month: '01', year: 2022 },
-      end: { month: '12', year: 2024 },
+      start: monthDate(2022, '01'),
+      end: monthDate(2024, '12'),
     });
     fixture.detectChanges();
 
@@ -42,8 +43,8 @@ describe('MonthRangeInput', () => {
     fixture.detectChanges();
 
     expect(component.value()).toEqual({
-      start: { month: '02', year: 2023 },
-      end: { month: '11', year: 2025 },
+      start: monthDate(2023, '02'),
+      end: monthDate(2025, '11'),
     });
   });
 });

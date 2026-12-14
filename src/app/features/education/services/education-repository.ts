@@ -1,3 +1,4 @@
+import { restoreDateRange } from '../../../common/types/date-range';
 import { Service } from '@angular/core';
 import { Education } from '../types';
 
@@ -8,7 +9,12 @@ export class EducationRepository {
   getAll(): Education[] {
     const data = localStorage.getItem(this.storageKey);
 
-    return data ? JSON.parse(data) as Education[] : [];
+    return data
+      ? (JSON.parse(data) as Education[]).map((education) => ({
+          ...education,
+          educationPeriod: restoreDateRange(education.educationPeriod),
+        }))
+      : [];
   }
 
   create(education: Omit<Education, 'id'>): Education {

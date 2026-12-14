@@ -1,3 +1,4 @@
+import { restoreDateRange } from '../../../common/types/date-range';
 import { Service } from '@angular/core';
 import { Job } from '../types';
 
@@ -11,6 +12,7 @@ export class JobRepository {
     return data
       ? (JSON.parse(data) as Job[]).map((job) => ({
           ...job,
+          jobPeriod: restoreDateRange(job.jobPeriod),
           tasks: job.tasks ?? [],
           technologies: job.technologies ?? [],
         }))

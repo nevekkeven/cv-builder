@@ -1,6 +1,6 @@
 import { Component, input, output } from '@angular/core';
 import { TranslocoPipe } from '@jsverse/transloco';
-import { isValidMonthRange } from '../../../../common/types/month-range';
+import { isValidDateRange } from '../../../../common/types/date-range';
 import { EducationDisplay } from '../education-display/education-display';
 import { EducationEdit } from '../education-edit/education-edit';
 import { Education } from '../../types';
@@ -24,6 +24,6 @@ export class EducationList {
   canSave(education: Education): boolean {
     return education.name.trim().length > 0
       && education.place.trim().length > 0
-      && isValidMonthRange(education.educationPeriod);
+      && isValidDateRange(education.educationPeriod);
   }
 }

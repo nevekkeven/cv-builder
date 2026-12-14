@@ -8,14 +8,6 @@
         <app-summary-display [summary]="summary"></app-summary-display>
     </section>
     }
-    @if (cv().links.length > 0) {
-    <section>
-        <h3>{{ 'features.cv.sections.links' | transloco }}</h3>
-        @for (link of cv().links; track link.id) {
-        <app-link-display [item]="link"></app-link-display>
-        }
-    </section>
-    }
     @if (cv().jobs.length > 0) {
     <h2>{{ 'features.cv.sections.jobs' | transloco }}</h2>
     @for (job of cv().jobs; track job.id) {
@@ -46,4 +38,12 @@
         <p>{{ 'features.cv.fields.noDistinctions' | transloco }}</p>
         }
     </section>
+    @if (cv().links.length > 0) {
+    <section>
+        <h3>{{ 'features.cv.sections.links' | transloco }}</h3>
+        @for (link of cv().links; track link.id) {
+        <app-link-display [item]="link"></app-link-display>
+        }
+    </section>
+    }
 </div>

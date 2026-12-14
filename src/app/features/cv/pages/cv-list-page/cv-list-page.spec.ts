@@ -1,3 +1,4 @@
+import { monthDate } from '../../../../common/types/date-range';
 import { ComponentFixture, TestBed } from '@angular/core/testing';
 import { TranslocoTestingModule } from '@jsverse/transloco';
 import { ContactRepository } from '../../../contact/services/contact-repository';
@@ -24,8 +25,8 @@ describe('CvListPage', () => {
       id: 'job-1',
       positionName: 'Developer',
       jobPeriod: {
-        start: { year: 2022, month: '01' },
-        end: { year: 2024, month: '12' },
+        start: monthDate(2022, '01'),
+        end: monthDate(2024, '12'),
       },
       companyId: 'company-1',
       tasks: [],

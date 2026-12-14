@@ -4,7 +4,7 @@ import { JobDisplay } from '../job-display/job-display';
 import { JobEdit } from '../job-edit/job-edit';
 import { Job } from '../../types';
 import { Company } from '../../../company/types';
-import { isValidMonthRange } from '../../../../common/types/month-range';
+import { isValidDateRange } from '../../../../common/types/date-range';
 
 @Component({
   imports: [JobDisplay, JobEdit, TranslocoPipe],
@@ -27,6 +27,6 @@ export class JobList {
   }
 
   canSave(job: Job): boolean {
-    return Boolean(job.companyId && isValidMonthRange(job.jobPeriod));
+    return Boolean(job.companyId && isValidDateRange(job.jobPeriod));
   }
 }

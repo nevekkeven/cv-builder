@@ -1,3 +1,4 @@
+import { monthDate } from '../../../common/types/date-range';
 import { TestBed } from '@angular/core/testing';
 import { JobRepository } from './job-repository';
 
@@ -14,8 +15,8 @@ describe('JobRepository', () => {
     const created = repository.create({
       positionName: 'Developer',
       jobPeriod: {
-        start: { month: '01', year: 2022 },
-        end: { month: '12', year: 2024 },
+        start: monthDate(2022, '01'),
+        end: monthDate(2024, '12'),
       },
       companyId: 'company-1',
       tasks: ['Build features'],
@@ -35,8 +36,8 @@ describe('JobRepository', () => {
       id: 'missing',
       positionName: 'Developer',
       jobPeriod: {
-        start: { month: '01', year: 2022 },
-        end: { month: '12', year: 2024 },
+        start: monthDate(2022, '01'),
+        end: monthDate(2024, '12'),
       },
       companyId: 'company-1',
       tasks: [],
@@ -49,8 +50,8 @@ describe('JobRepository', () => {
       id: 'job-1',
       positionName: 'Developer',
       jobPeriod: {
-        start: { month: '01', year: 2022 },
-        end: { month: '12', year: 2024 },
+        start: monthDate(2022, '01'),
+        end: monthDate(2024, '12'),
       },
       companyId: 'company-1',
     }]));

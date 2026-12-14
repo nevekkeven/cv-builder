@@ -1,3 +1,4 @@
+import { monthDate } from '../../../../common/types/date-range';
 import { ComponentFixture, TestBed } from '@angular/core/testing';
 import { TranslocoTestingModule } from '@jsverse/transloco';
 import { EducationList } from './education-list';
@@ -19,8 +20,8 @@ describe('EducationList', () => {
         name: 'Computer science',
         place: 'Montreal',
         educationPeriod: {
-          start: { year: 2022, month: '09' },
-          end: { year: 2025, month: '06' },
+          start: monthDate(2022, '09'),
+          end: monthDate(2025, '06'),
         },
       },
       {
@@ -28,8 +29,8 @@ describe('EducationList', () => {
         name: 'Mathematics',
         place: 'Quebec',
         educationPeriod: {
-          start: { year: 2021, month: '09' },
-          end: { year: 2024, month: '06' },
+          start: monthDate(2021, '09'),
+          end: monthDate(2024, '06'),
         },
       },
     ]);
