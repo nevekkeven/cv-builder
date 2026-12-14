@@ -33,7 +33,7 @@
     <section>
         <h2>{{ 'features.cv.fields.certificatesAndPermits' | transloco }}</h2>
         @for (item of cv().certificatesAndPermits; track item.id) {
-        <app-certificate-and-permit-display [item]="item"></app-certificate-and-permit-display>
+        <app-compact-certificate-and-permit-display [item]="item"></app-compact-certificate-and-permit-display>
         } 
     </section>
     }

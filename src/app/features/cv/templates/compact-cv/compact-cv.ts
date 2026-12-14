@@ -14,16 +14,17 @@ import { CompactContactDisplay } from './components/compact-contact-display/comp
 import { CompactWorkExperienceDisplay } from './components/compact-work-experience-display/compact-work-experience-display';
 import { CompactEducationDisplay } from './components/compact-education-display/compact-education-display';
 import { CompactAwardDisplay } from './components/compact-award-display/compact-award-display';
+import { CompactCertificateAndPermitDisplay } from './components/compact-certificate-and-permit-display/compact-certificate-and-permit-display';
 
 @Component({
   imports: [
     CompactContactDisplay,
     CompactWorkExperienceDisplay,
     CompactAwardDisplay,
+    CompactCertificateAndPermitDisplay,
     SummaryDisplay,
     LinkDisplay,
     CompactEducationDisplay,
-    CertificateAndPermitDisplay,
     TranslocoPipe,
   ],
   selector: 'app-compact-cv',

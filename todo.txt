@@ -7,3 +7,6 @@ InlineList font-size personalisable.
 Les éléments localized comme nom de la distinction ne se mettent pas à jour quand on change de langue.
 Ordonner par date les éléments du cv.
 Découper en plusieurs feuilles le cv.
+Technologies en array au lieu d'une simple string.
+Nom plus court pour CertificateAndPermit.
+Mettre margin-bottom à tous les h3 pour compact-cv seulement.
