@@ -1,6 +1,9 @@
-Component address display
-Component cv avec transclusion pour acceillir différent template de cv
-Template cv comppacte et aéré
-Renommer distinction en award
+Component address display.
+Component cv avec transclusion pour acceillir différent template de cv.
+Template cv comppacte et aéré.
+Renommer distinction en award.
 Faire un select box pour sélectionner un cv à afficher.
-InlineList font-size personalisable
+InlineList font-size personalisable.
+Les éléments localized comme nom de la distinction ne se mettent pas à jour quand on change de langue.
+Ordonner par date les éléments du cv.
+Découper en plusieurs feuilles le cv.

@@ -13,16 +13,17 @@ import type { CvDisplayModel } from '../../types/cv-display-model';
 import { CompactContactDisplay } from './components/compact-contact-display/compact-contact-display';
 import { CompactWorkExperienceDisplay } from './components/compact-work-experience-display/compact-work-experience-display';
 import { CompactEducationDisplay } from './components/compact-education-display/compact-education-display';
+import { CompactAwardDisplay } from './components/compact-award-display/compact-award-display';
 
 @Component({
   imports: [
     CompactContactDisplay,
     CompactWorkExperienceDisplay,
+    CompactAwardDisplay,
     SummaryDisplay,
     LinkDisplay,
     CompactEducationDisplay,
     CertificateAndPermitDisplay,
-    DistinctionDisplay,
     TranslocoPipe,
   ],
   selector: 'app-compact-cv',

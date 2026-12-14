@@ -1,10 +1,10 @@
-import { Component, inject, input, model } from '@angular/core';
+import { Component, input, model } from '@angular/core';
 import { form, FormField, FormValueControl, readonly, required } from '@angular/forms/signals';
-import { TranslocoPipe, TranslocoService } from '@jsverse/transloco';
+import { TranslocoPipe } from '@jsverse/transloco';
 import { TextInput } from '../../../../common/components/input/input';
 import { Summary } from '../../../summary/types';
 import { Link } from '../../../link/types';
-import type { TranslatableLanguage } from '../../../../common/types';
+import { LocalizedPipe } from '../../../../common/pipes/localized.pipe';
 import { CertificateAndPermit } from '../../../certificates-and-permits/types';
 import { Distinction } from '../../../distinction/types';
 import { Education } from '../../../education/types';
@@ -12,13 +12,11 @@ import { Job } from '../../../job/types';
 import { Cv } from '../../types';
 
 @Component({
-  imports: [FormField, TextInput, TranslocoPipe],
+  imports: [FormField, TextInput, TranslocoPipe, LocalizedPipe],
   selector: 'app-cv-edit',
   templateUrl: './cv-edit.html',
 })
 export class CvEdit implements FormValueControl<Cv> {
-  private readonly transloco = inject(TranslocoService);
-
   summaries = input.required<Summary[]>();
   links = input.required<Link[]>();
   jobs = input.required<Job[]>();
@@ -125,14 +123,5 @@ export class CvEdit implements FormValueControl<Cv> {
     }));
   }
 
-  distinctionName(distinction: Distinction): string {
-    const language = this.transloco.getActiveLang();
-    const name = distinction.name;
-    const activeName =
-      language === 'en' || language === 'fr'
-        ? name[language as TranslatableLanguage]
-        : undefined;
 
-    return activeName ?? name.en ?? name.fr ?? '';
-  }
 }

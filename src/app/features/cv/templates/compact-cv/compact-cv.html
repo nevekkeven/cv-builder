@@ -2,12 +2,14 @@
     @if (cv().contact; as contact) {
     <app-compact-contact-display [contact]="contact"></app-compact-contact-display>
     }
+
     @if (cv().summary; as summary) {
     <section>
         <h2>{{ 'features.cv.sections.summary' | transloco }}</h2>
         <app-summary-display [summary]="summary"></app-summary-display>
     </section>
     }
+
     @if (cv().jobs.length > 0) {
     <section>
         <h2>{{ 'features.cv.sections.jobs' | transloco }}</h2>
@@ -17,6 +19,7 @@
         }
     </section>
     }
+
     @if (cv().educations.length > 0) {
     <section>
         <h2>{{ 'features.cv.fields.education' | transloco }}</h2>
@@ -25,22 +28,25 @@
         }
     </section>
     }
+
+    @if (cv().certificatesAndPermits.length > 0) {
     <section>
-        <h3>{{ 'features.cv.fields.certificatesAndPermits' | transloco }}</h3>
+        <h2>{{ 'features.cv.fields.certificatesAndPermits' | transloco }}</h2>
         @for (item of cv().certificatesAndPermits; track item.id) {
         <app-certificate-and-permit-display [item]="item"></app-certificate-and-permit-display>
-        } @empty {
-        <p>{{ 'features.cv.fields.noCertificatesAndPermits' | transloco }}</p>
-        }
+        } 
     </section>
+    }
+
+    @if (cv().distinctions.length > 0) {
     <section>
-        <h3>{{ 'features.cv.fields.distinctions' | transloco }}</h3>
+        <h2>{{ 'features.cv.fields.distinctions' | transloco }}</h2>
         @for (distinction of cv().distinctions; track distinction.id) {
-        <app-distinction-display [distinction]="distinction"></app-distinction-display>
-        } @empty {
-        <p>{{ 'features.cv.fields.noDistinctions' | transloco }}</p>
+        <app-compact-award-display [distinction]="distinction"></app-compact-award-display>
         }
     </section>
+    }
+
     @if (cv().links.length > 0) {
     <section>
         <h3>{{ 'features.cv.sections.links' | transloco }}</h3>
