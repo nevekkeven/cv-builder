@@ -1,0 +1,7 @@
+<div>
+    <h3>{{ education().name }}</h3>
+    <div appInlineList>
+        <span>{{ education().place }}</span>
+    </div>
+    <app-date-range-display [range]="education().educationPeriod" [format]="'MMMM y'"></app-date-range-display>
+</div>

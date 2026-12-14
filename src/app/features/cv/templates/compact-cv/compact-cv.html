@@ -9,16 +9,19 @@
     </section>
     }
     @if (cv().jobs.length > 0) {
-    <h2>{{ 'features.cv.sections.jobs' | transloco }}</h2>
-    @for (job of cv().jobs; track job.id) {
-    <app-compact-work-experience-display [job]="job" [company]="companyFor(job)"></app-compact-work-experience-display>
-    }
+    <section>
+        <h2>{{ 'features.cv.sections.jobs' | transloco }}</h2>
+        @for (job of cv().jobs; track job.id) {
+        <app-compact-work-experience-display [job]="job"
+            [company]="companyFor(job)"></app-compact-work-experience-display>
+        }
+    </section>
     }
     @if (cv().educations.length > 0) {
     <section>
-        <h3>{{ 'features.cv.fields.education' | transloco }}</h3>
+        <h2>{{ 'features.cv.fields.education' | transloco }}</h2>
         @for (education of cv().educations; track education.id) {
-        <app-education-display [education]="education"></app-education-display>
+        <app-compact-education-display [education]="education"></app-compact-education-display>
         }
     </section>
     }

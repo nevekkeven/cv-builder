@@ -12,6 +12,7 @@ import type { Job } from '../../../job/types';
 import type { CvDisplayModel } from '../../types/cv-display-model';
 import { CompactContactDisplay } from './components/compact-contact-display/compact-contact-display';
 import { CompactWorkExperienceDisplay } from './components/compact-work-experience-display/compact-work-experience-display';
+import { CompactEducationDisplay } from './components/compact-education-display/compact-education-display';
 
 @Component({
   imports: [
@@ -19,7 +20,7 @@ import { CompactWorkExperienceDisplay } from './components/compact-work-experien
     CompactWorkExperienceDisplay,
     SummaryDisplay,
     LinkDisplay,
-    EducationDisplay,
+    CompactEducationDisplay,
     CertificateAndPermitDisplay,
     DistinctionDisplay,
     TranslocoPipe,
